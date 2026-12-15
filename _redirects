@@ -1,0 +1,3 @@
+# Sync ke VPS (opsional). Hapus tanda # dan ganti dengan domain VPS-mu (HTTPS disarankan):
+# /api/*     https://komikku.domainmu.com/api/:splat     200
+# /photos/*  https://komikku.domainmu.com/photos/:splat  200
