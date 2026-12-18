@@ -325,8 +325,103 @@ html body .lk.ok.lk.ok{background:#22e06b;border:1px solid #22e06b;color:#04250f
 #list .it{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .it .cd{transition:transform .5s cubic-bezier(.2,.9,.3,1)}.it.lpg .cd{transform:scale(.96)}
 .pwt{color:#e8590c}.hrs{display:flex;gap:4px;margin:6px 0}.hh{border:1px solid var(--bd);background:var(--sf);border-radius:8px;padding:4px 9px;font-size:18px;cursor:pointer}.hh.on{background:var(--acs)}.ck{display:flex!important;gap:8px;align-items:center;color:var(--tx)!important}
+
+/* ===== v2.1: cover bersama, editor cover, ranking, spring ===== */
+.pgb{padding:6px 11px}
+.ph{overflow:hidden}
+.ph>img{transform-origin:50% 50%}
+#list[data-cw="5"] .ph>img,#list[data-cw="6"] .ph>img{object-fit:contain!important;object-position:50% 50%!important;transform:none!important}
+.it .cd{transition:transform .25s cubic-bezier(.2,.9,.3,1)}.it.lpg .cd{transform:scale(.94);transition-duration:.12s}
+.cev{position:relative;overflow:hidden;border-radius:16px;background:var(--sf2);touch-action:none;cursor:grab;margin:0 auto;width:min(100%,280px);aspect-ratio:3/4;border:1px solid var(--bd)}
+.cev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.wcv{display:block;width:100%;max-height:42vh;object-fit:contain;border-radius:14px;background:var(--sf2)}
+#rk .rk{display:flex;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);margin-bottom:6px;transition:transform .2s cubic-bezier(.34,1.56,.64,1);position:relative}
+#rk .rk.drg{z-index:2;transition:none;box-shadow:0 10px 24px -8px #000a;background:var(--sf2)}
+.rh{touch-action:none;cursor:grab;font-size:22px;line-height:1;color:var(--mut);padding:6px 4px;user-select:none}
+.rt{flex:1;min-width:0;font-weight:600;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.rt small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.rs{display:flex;align-items:center;gap:6px;flex:none}.rs b{min-width:34px;text-align:center;color:var(--ac);font-size:17px;cursor:pointer}
+.rs .b{padding:4px 10px;font-size:15px}
+
+/* ===== v2.2: transisi mulus, ranking per kategori, kartu detail ===== */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 38% at 92% -6%,#d4f04a1f,transparent 70%),radial-gradient(46% 32% at -12% 18%,#14b8a61a,transparent 70%)}
+.pgn{position:relative}
+.pgn::before{content:"";position:absolute;top:3px;bottom:3px;left:0;width:var(--pw,0px);transform:translateX(var(--px,0px));background:var(--ac);border-radius:9px;transition:transform .42s cubic-bezier(.3,1.25,.4,1),width .3s;pointer-events:none}
+.pgn .pgb{position:relative;z-index:1;transition:color .25s}
+.pgb.on{background:none!important;color:var(--on)!important}
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:vfi .3s cubic-bezier(.2,.7,.3,1) both;mix-blend-mode:normal}
+@keyframes vfi{from{opacity:0}}
+html.vtn .anim .it{animation:none}
+.anim .it{animation-duration:.32s;animation-delay:calc(var(--i)*16ms)}
+.tile,.tile.on{transition:background-color .25s,border-color .25s,color .25s,transform .15s}.tile:active{transform:scale(.94)}
+#list{contain:layout style}
+#p0,#p1,#p2,#p3{min-height:60vh}
+/* ranking per kategori */
+#rkt{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 8px}#rkt::-webkit-scrollbar,.rkg::-webkit-scrollbar{display:none}
+#rkt .tile{padding:10px 16px;font-size:15px;font-weight:800;border-radius:14px;border:2px solid color-mix(in srgb,var(--tc) 38%,transparent);background:color-mix(in srgb,var(--tc) 9%,var(--sf))}
+#rkt .tile.on{background:var(--tc);border-color:var(--tc);color:#101418}
+.rkg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 8px;align-items:center}
+.rkw{padding:2px 0 8px;overflow-x:auto;scrollbar-width:none}.rkw .seg{max-width:100%}.rkg .tile.sm{flex:none;background:var(--sf2);border-color:transparent;color:var(--mut)}.rkg .tile.sm.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.rkn{display:flex;justify-content:space-between;align-items:baseline;margin:2px 2px 10px;color:var(--mut);font-size:13px}.rkn b{color:var(--tx);font-size:15px}
+#rk .rk{cursor:pointer;overflow:hidden;padding:11px 12px 13px;border-radius:16px;margin-bottom:8px;background:linear-gradient(115deg,hsl(var(--h,70) 80% 60%/.11),transparent 62%),var(--sf)}
+#rk .rk::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:calc(var(--r)*1%);background:hsl(var(--h,70) 85% 60%);border-radius:0 3px 0 0;transform-origin:left;animation:grow2 .7s cubic-bezier(.2,.9,.3,1) backwards}
+@keyframes grow2{from{transform:scaleX(0)}}
+.rn{flex:none;width:30px;text-align:center;font-weight:800;font-size:19px;letter-spacing:-.04em;color:var(--mut)}
+.rk.r1 .rn{color:#ffd24a;font-size:27px}.rk.r2 .rn{color:#d3d9e6;font-size:24px}.rk.r3 .rn{color:#eb9a62;font-size:22px}
+.rk.r1{border-color:#ffd24a99!important;box-shadow:0 10px 28px -16px #ffd24a}.rk.r2{border-color:#d3d9e666!important}.rk.r3{border-color:#eb9a6266!important}
+.rth{flex:none;width:44px;height:60px;border-radius:10px;background:var(--sf2) center/cover;display:grid;place-items:center;font-weight:800;color:hsl(var(--h,70) 90% 72%)}
+#rk .rs .b{padding:4px 8px}#rk .rs b{min-width:30px}#rk .rk{gap:8px}.rth{width:40px;height:54px}#rk .rh{font-size:20px}#rk .rt small{font-size:11.5px}
+/* kartu detail */
+#wb{background:radial-gradient(120% 50% at 50% -6%,hsl(var(--wh,70) 75% 50%/.30),transparent 62%),var(--sf);padding:16px 14px 18px}
+.dc{position:relative;border:1px solid hsl(var(--h,70) 60% 55%/.38);border-radius:20px;overflow:hidden;margin-bottom:12px;background:linear-gradient(160deg,hsl(var(--h,70) 70% 55%/.15),transparent 55%),var(--sf2);box-shadow:0 22px 40px -26px hsl(var(--h,70) 90% 50%/.8);animation:dcin .5s cubic-bezier(.2,.9,.3,1) backwards}
+.dc::before{content:"";display:block;height:3px;background:linear-gradient(90deg,hsl(var(--h,70) 90% 60%),var(--ac))}
+.dct{margin:0;padding:16px 16px 13px;text-align:center;font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25;color:hsl(var(--h,70) 92% 80%);overflow-wrap:anywhere}
+.dcm{display:grid;grid-template-columns:1fr 1fr 1fr;border-block:1px solid var(--bd);background:#0000002e;text-align:center}
+.dcm span{padding:9px 4px;font-size:13px;font-weight:600;border-right:1px solid var(--bd)}.dcm span:last-child{border:0}.dcm .dcr{color:var(--ac);font-weight:800}
+.dcg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--bd)}
+.dcg i{font-style:normal;font-size:12px;padding:3px 10px;border-radius:99px;background:var(--sf);border:1px solid var(--bd)}
+.dcb{display:grid;grid-template-columns:38% minmax(0,1fr);gap:12px;padding:12px}
+.dcp{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:hsl(var(--h,70) 40% 22%);box-shadow:0 12px 26px -12px #000d;animation:dcin .6s .08s cubic-bezier(.2,.9,.3,1) backwards}
+.dcp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dcp .av{position:absolute;inset:0;height:auto;display:grid;place-items:center;padding:14px 8px}
+.dcd{margin:0;font-size:14px;line-height:1.65}
+.dcf{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-top:1px solid var(--bd);background:#0000002e;font-size:13px}
+.dcf b{color:var(--ac)}.dcf .b{flex:none}
+.dcb2{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 12px 12px}
+@keyframes dcin{from{opacity:0;transform:translateY(16px) scale(.97)}}
+#wm .sh{animation-duration:.4s}
+.mcb{color:#ff5a5f}.kpb{color:#b794f6}
+.flg{position:absolute;right:8px;top:38px;z-index:2;display:flex;flex-direction:column;gap:4px;align-items:flex-end;pointer-events:none}
+.flg b{padding:2px 9px;border-radius:99px;font-size:11px;font-weight:800;white-space:nowrap;color:#fff}.flg .fm{background:#e5202a}.flg .fk{background:#6d4bd1}
+.ed .flg,#list[data-cw="1"] .flg,#list[data-sh="c"] .flg{display:none}
+#list[data-cw="2"] .flg{top:28px;right:5px}#list[data-cw="2"] .flg b{font-size:9px;padding:1px 6px}
+.it.mc .cd{border-color:#e5202a88}
+#stabs .tile.sm[data-f=mc]{color:#ff8a8e}#stabs .tile.sm[data-f=kp]{color:#cdb8ff}
+#stabs .tile.sm.on[data-f=mc]{border-color:#ff5a5f;background:#e5202a33}#stabs .tile.sm.on[data-f=kp]{border-color:#b794f6;background:#6d4bd133}
+.dcg i.fr{background:#e5202a33;border-color:#ff5a5f;color:#ff9a9d}.dcg i.fp{background:#6d4bd133;border-color:#b794f6;color:#d4c3ff}
+#rk .rk.mc .rt{color:#ff8a8e}#rk .rk.mc{border-color:#e5202a88}
+.rkw [data-rf=mc].on{background:#e5202a!important;color:#fff!important}
+/* ===== v2.3.1: header ringkas & sirkel ranking tag ===== */
+.w{padding:12px 14px 96px}
+.hd{gap:6px;margin-bottom:10px;align-items:center}
+.ttl{font-size:20px;line-height:1.15}
+.sub{font-size:11.5px;margin-top:1px}
+.pgn{padding:2px;border-radius:10px}.pgn::before{top:2px;bottom:2px;border-radius:8px}
+.pgb{padding:5px 10px;font-size:12px;border-radius:8px}
+#rkt{padding:0 0 6px}#rkt .tile{padding:6px 12px;font-size:12.5px;border-radius:11px}
+.rkw{padding:0 0 6px}.rkw .seg{padding:2px;border-radius:10px}.rkw .seg button{padding:5px 10px;font-size:12px;white-space:nowrap;border-radius:8px}
+.rkf{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 6px}.rkf::-webkit-scrollbar{display:none}
+.rkp{display:inline-flex;align-items:stretch;flex:none;border:1px solid var(--bd);border-radius:10px;background:var(--sf);overflow:hidden}
+.rkp button{border:0;background:none;color:var(--mut);padding:5px 9px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.18s}
+.rkp button:active{transform:scale(.95)}
+.rkp .rkfa{display:inline-flex;align-items:center;gap:4px}.rkp .rkfa small{opacity:.78;font-size:11px}
+.rkp .rkin{border-left:1px solid var(--bd);padding:5px 8px;font-size:11px}
+.rkp.mc.on{border-color:#e5202a}.rkp.mc.on .rkfa{background:#e5202a;color:#fff}
+.rkp.kp.on{border-color:#6d4bd1}.rkp.kp.on .rkfa{background:#6d4bd1;color:#fff}
+.rkp .rkin.ex{background:#ff4d4d22;color:#ff8a8e}.rkp .rkin.in{background:#d4f04a1c;color:var(--ac)}
 </style></head><body><div class="w">
-<div class="hd"><div><h1 class="ttl" id="ttl">Komikku</h1><p class="sub" id="sub"></p></div><div class="hr"><nav class="pgn"><button class="pgb on" data-pg="0">Daftar</button><button class="pgb" data-pg="1">Juara</button><button class="pgb" data-pg="2">Statistik</button></nav></div></div>
+<div class="hd"><div><h1 class="ttl" id="ttl">Komikku</h1><p class="sub" id="sub"></p></div><div class="hr"><nav class="pgn"><button class="pgb on" data-pg="0">Daftar</button><button class="pgb" data-pg="1">Juara</button><button class="pgb" data-pg="2">Statistik</button><button class="pgb" data-pg="3">Ranking</button></nav></div></div>
 <div id="bkb" hidden><span id="bkt"></span><span style="display:flex;gap:6px"><button class="b p" id="bkd">Unduh</button><button class="b" id="bkn">Nanti</button></span></div>
 <div id="vbn"><span>🔞 Brankas 18+</span><span style="display:flex;gap:6px"><button class="b" id="vb">← Keluar</button><button class="b" id="vk">🔒 Kunci</button></span></div>
 <div id="p0"><div class="vrow"><span></span><button class="b" id="gear">⚙ Tampilan</button></div><div id="cont"></div><div class="bar"><div class="sw"><input id="q" class="in sr" placeholder="Cari judul…" autocomplete="off" readonly><button id="qx" class="qx" hidden aria-label="Hapus pencarian">✕</button></div></div>
@@ -335,11 +430,11 @@ html body .lk.ok.lk.ok{background:#22e06b;border:1px solid #22e06b;color:#04250f
 <div class="main"><div>
 <div class="cnt" id="cnt"></div>
 <div id="list"></div></div>
-<aside class="nom"><h3>⏳ PALING DITUNGGU</h3><div class="nl" id="pwl" style="max-height:150px;margin:0 0 12px"></div><h3>TOP 3</h3><div class="pod" id="pod"></div><details id="nd"><summary>Nominasi ★90+ (<span id="nn"></span>)</summary><div class="nl" id="nl"></div></details></aside></div></div><div id="p1" hidden></div><div id="p2" hidden></div>
+<aside class="nom"><h3>⏳ PALING DITUNGGU</h3><div class="nl" id="pwl" style="max-height:150px;margin:0 0 12px"></div><h3>TOP 3</h3><div class="pod" id="pod"></div><details id="nd"><summary>Nominasi ★90+ (<span id="nn"></span>)</summary><div class="nl" id="nl"></div></details></aside></div></div><div id="p1" hidden></div><div id="p2" hidden></div><div id="p3" hidden><div id="rkh"></div><div id="rkl"></div></div>
 <details><summary>Cadangkan &amp; Pulihkan</summary>
-<p class="m">Data tersimpan di browser ini (dan di servermu kalau sinkron aktif). Simpan file backup di tempat aman.</p>
+<p class="m">Data tersimpan di browser ini (dan otomatis tersinkron ke GitHub kalau aktif). Simpan file backup di tempat aman.</p>
 <label class="m" style="display:block;margin-top:10px">Sinkron &amp; Simpan Foto di GitHub (otomatis)</label>
-<div class="row" style="gap:6px"><input id="gho" class="in" placeholder="Username GitHub" autocomplete="off"><input id="ghr" class="in" placeholder="Nama Repo (mis. komikku-data)" autocomplete="off"></div>
+<div class="row" style="gap:6px"><input id="gho" class="in" placeholder="Username GitHub (erwinardilan-art)" autocomplete="off"><input id="ghr" class="in" placeholder="Nama Repo (komikku-data)" autocomplete="off"></div>
 <input id="ght" class="in" type="password" placeholder="Fine-grained Token (Contents: Read &amp; write)" autocomplete="off" style="margin-top:6px">
 <div class="row"><button class="b p" id="ghb">☁ Hubungkan &amp; Sinkron GitHub</button><button class="b" id="ghx">Putus</button></div>
 <p class="m" id="ghst" style="margin-top:4px"></p>
@@ -363,35 +458,35 @@ html body .lk.ok.lk.ok{background:#22e06b;border:1px solid #22e06b;color:#04250f
 <div id="toast"></div>
 <div class="dock"><button class="fab eb2" id="eb">✎ Edit</button><button class="fab" id="add">+ Tambah</button><button class="fab" id="dk" aria-label="Menu">＋</button></div>
 <div id="sp"><div class="sph"><button class="b" id="spb" aria-label="Kembali">←</button><input id="sq" class="in" placeholder="Cari judul…" autocomplete="off" enterkeyhint="search"></div><div id="sl"></div></div>
-<div class="md" id="st"><div class="sh"><h2 style="margin:0 0 12px;font-size:18px">Pengaturan tampilan</h2><label class="m">Ukuran kartu</label><div class="seg" id="szs" style="margin-top:6px"><button data-z="1">Kecil</button><button data-z="2">Sedang</button><button data-z="3">Besar</button></div><p class="m" id="szh"></p><label class="m" style="display:block;margin-top:10px">Lebar: <b id="cwv"></b> kotak</label><input type="range" id="cwr" min="1" max="6"><label class="m" style="display:block">Tinggi: <b id="rhv"></b> kotak</label><input type="range" id="rhr" min="1" max="10"><label class="m" style="display:block;margin-top:8px">Bentuk</label><div class="seg" id="shs" style="margin-top:6px"><button data-s="r">Persegi</button><button data-s="c">Bulat</button></div><p class="m">Di mode Edit, tarik sudut hijau kartu mana pun untuk mengubah ukuran semua kartu sekaligus.</p><div class="row"><button class="b" id="sndb"></button></div><div class="row"><button class="b" id="vlt"></button><button class="b" id="vlp" style="display:none">Ganti PIN</button></div><label class="m" style="display:block;margin-top:10px">Pengingat backup</label><div class="seg" id="bks" style="margin-top:6px"><button data-b="0">Mati</button><button data-b="3">3 hari</button><button data-b="7">7 hari</button><button data-b="14">14 hari</button></div><div class="row"><button class="b" id="gbulk">🏷 Tebak genre otomatis</button></div><div class="row"><button class="b p" id="stx">Tutup</button></div></div></div>
+<div class="md" id="st"><div class="sh"><h2 style="margin:0 0 12px;font-size:18px">Pengaturan tampilan</h2><label class="m">Ukuran kartu</label><div class="seg" id="szs" style="margin-top:6px"><button data-z="1">Kecil</button><button data-z="2">Sedang</button><button data-z="3">Besar</button></div><p class="m" id="szh"></p><label class="m" style="display:block;margin-top:10px">Lebar: <b id="cwv"></b> kotak</label><input type="range" id="cwr" min="1" max="6"><label class="m" style="display:block">Tinggi: <b id="rhv"></b> kotak</label><input type="range" id="rhr" min="1" max="10"><label class="m" style="display:block;margin-top:8px">Bentuk</label><div class="seg" id="shs" style="margin-top:6px"><button data-s="r">Persegi</button><button data-s="c">Bulat</button></div><p class="m">Di mode Edit, tarik sudut hijau kartu mana pun untuk mengubah ukuran semua kartu sekaligus.</p><div class="row"><button class="b" id="sndb"></button></div><div class="row"><button class="b" id="vlt"></button><button class="b" id="vlp" style="display:none">Ganti PIN</button></div><label class="m" style="display:block;margin-top:10px">Pengingat backup</label><div class="seg" id="bks" style="margin-top:6px"><button data-b="0">Mati</button><button data-b="3">3 hari</button><button data-b="7">7 hari</button><button data-b="14">14 hari</button></div><div class="row"><button class="b" id="gbulk">🏷 Tebak genre otomatis</button></div><div class="row"><button class="b" id="alk">🔗 Tautkan judul kembar</button></div><label class="m" style="display:block;margin-top:10px">AI Otomatis (Gemini API Key gratis)</label><input id="aik" class="in" type="password" placeholder="Tempel Gemini API Key (AIza…)" autocomplete="off" style="margin-top:4px"><div class="row"><button class="b p" id="aisv">🔑 Simpan &amp; Tes AI</button><button class="b" id="aicl">Hapus</button></div><p class="m" id="aist" style="margin-top:4px"></p><div class="row"><button class="b" id="aibulk">✨ Isi deskripsi AI (yang kosong)</button></div><div class="row"><button class="b p" id="stx">Tutup</button></div></div></div>
 <div class="md" id="pn"><div class="sh"><h2 id="pnt" style="margin:0 0 6px;font-size:18px"></h2><p class="m" id="pnm"></p><input id="pni" class="in" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="PIN"><input id="pni2" class="in" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="Ulangi PIN" style="margin-top:8px"><p class="m" id="pne" style="color:#ff4d4d;min-height:1.2em"></p><div class="row"><button class="b" id="pnx">Batal</button><button class="b p" id="pnok">OK</button></div></div></div>
 <div class="md" id="pk"><div class="sh"><h2 id="pkt" style="margin:0 0 10px;font-size:18px"></h2><input id="pq" class="in" placeholder="Cari judul…" autocomplete="off"><div id="pl" style="margin-top:8px"></div><div class="row"><button class="b" id="pkc">Kosongkan</button><button class="b" id="pkx">Tutup</button></div></div></div>
+<div class="md" id="ce"><div class="sh"><h3 style="margin:0 0 10px;font-size:18px">Atur posisi cover</h3><div class="cev" id="cev"><img id="cei" alt=""></div><label class="m" style="display:block;margin-top:10px">Zoom</label><input type="range" id="cez" min="100" max="300" value="100"><p class="m">Geser gambar untuk memilih bagian yang tampil di kartu kecil. Kartu besar (lebar 5–6) selalu menampilkan gambar penuh.</p><div class="row"><button class="b" id="cer">Reset</button><button class="b p" id="cok">Simpan</button></div></div></div>
 <div class="md" id="md"><div class="sh">
 <label>Judul</label><input id="f_t" class="in">
 <label>Kategori</label><select id="f_c" class="in"></select>
+<div id="cw_w"><label>Warna</label><select id="f_cw" class="in"><option value="">Belum diisi</option><option value="c">🎨 Berwarna</option><option value="b">◼ Hitam putih</option></select></div>
 <label>Status</label><select id="f_s" class="in"></select>
 <label id="f_chl">Progres (angka chapter / episode)</label><input id="f_ch" class="in" inputmode="numeric" maxlength="5" placeholder="mis. 73"><div class="m" id="h_ch"></div>
 <div id="sn_w" hidden><label id="sn_lb"></label><div id="sn_p"></div><div id="sn_l"></div>
 <div class="row" id="sn_b" style="margin-top:8px"></div>
 <div class="m" id="sn_t" style="margin-top:6px"></div><button type="button" class="b" id="sn_u" style="margin-top:6px">Pakai total episode sebagai progres</button></div>
-<label>Rating (angka 1–100)</label><input id="f_r" class="in" inputmode="numeric" maxlength="3" placeholder="mis. 85"><div class="m" id="h_r"></div><div id="f_hr" class="hrs"></div><label class="ck"><input type="checkbox" id="f_pw"> ⏳ Paling ditunggu (prioritas, di atas 5 hati)</label>
+<label>Rating (angka 1–100)</label><input id="f_r" class="in" inputmode="numeric" maxlength="3" placeholder="mis. 85"><div class="m" id="h_r"></div><div id="f_hr" class="hrs"></div><label class="ck"><input type="checkbox" id="f_pw"> ⏳ Paling ditunggu (prioritas, di atas 5 hati)</label><label class="ck"><input type="checkbox" id="f_mc"> 😡 MC bangsat (plin-plan, tidak langsung pilih satu)</label><label class="ck"><input type="checkbox" id="f_kp"> 🪓 Kena kapak (budget / wafat / hiatus)</label>
 <label>Catatan</label><input id="f_n" class="in"><div class="m" id="h_d" style="font-size:11px;margin-top:3px"></div>
 <label>Genre</label><div id="f_gc" class="tgs"></div><div class="gadd"><input id="f_gi" class="in" placeholder="tag baru…" maxlength="24"><button class="b" type="button" id="f_ga">+</button><button class="b" type="button" id="f_gs">✨ Saran</button></div>
-<label>Kenapa bagus (alasan juara)</label><textarea id="f_w" class="in" placeholder="Kosongkan, nanti bisa diisi AI"></textarea><button class="b" id="ai" type="button" style="margin-top:6px">✨ Isi dengan AI</button>
+<label>Deskripsi / review</label><textarea id="f_w" class="in" placeholder="Kosongkan, nanti bisa diisi AI"></textarea><button class="b" id="ai" type="button" style="margin-top:6px">✨ Isi dengan AI</button>
 <label>Link baca/nonton (kosong = cari di Google)</label><input id="f_l" class="in" placeholder="https://…">
-<label>Foto</label><input id="f_p" type="file" accept="image/*">
+<label>Foto</label><input id="f_p" type="file" accept="image/*"><button type="button" class="b" id="f_ce" style="margin-top:6px;display:none">🎯 Atur posisi cover</button>
 <label>Tautan lintas bagian (komik ↔ anime ↔ donghua ↔ live action)</label><div id="lk_l"></div><div class="row" id="lk_b" style="margin-top:8px;flex-wrap:wrap"></div><div id="lk_d"></div>
 <div class="row"><button class="b p" id="sv">Simpan</button><button class="b" id="dl">Hapus</button><button class="b" id="cl">Batal</button></div>
 </div></div>
 <script>
 /* PENGATURAN PER KATEGORI: tambah kategori/pengaturan baru di CFG (unit progres, jenis bagian: s=Season m=Movie o=OVA x=Special) */
 const CFG={K:{unit:'Chapter',u:'Ch',parts:[]},A:{unit:'Episode',u:'Eps',parts:['s','m','o','x'],w:1},D:{unit:'Episode',u:'Eps',parts:['s','m'],w:1},L:{unit:'Movie/Part',u:'Part',parts:['m','x']},X:{unit:'Chapter',u:'Ch',parts:[]}},
-CB={K:'#5b8def',A:'#d4f04a',D:'#f59e0b',L:'#14b8a6'},CATS={K:'Komik',A:'Anime',D:'Donghua',L:'Live Action',X:'18+'},ST={on:'Masih',done:'Tamat',save:'Tabungan',bl:'Blacklist'},LEG={M:'done',B:'bl',T:'save'},SF=['ALL','on','done','save','bl','best','wait','spoil'],SN={ALL:'Semua',on:'Masih',done:'Tamat',save:'Tabungan',bl:'Blacklist',best:'★90+',wait:'⏳ Paling ditunggu',spoil:'📖 Komik tamat'},ICO={ALL:'🗂',K:'📖',A:'🎬',D:'🐉',L:'🎭'},GEN=['Action','Fantasi','System/Game','Murim/Kultivasi','Akademi/Sihir','Tycoon','Regresi/Isekai','Harem','Romance','Komedi','Horor','Slice of Life','Dark Fantasy','Sci-Fi','Olahraga'],UN=x=>(CFG[x.c]||CFG.K).u;
+CB={K:'#5b8def',A:'#d4f04a',D:'#f59e0b',L:'#14b8a6'},CATS={K:'Komik',A:'Anime',D:'Donghua',L:'Live Action',X:'18+'},ST={on:'Masih',done:'Tamat',save:'Tabungan',bl:'Blacklist'},LEG={M:'done',B:'bl',T:'save'},SF=['ALL','on','done','save','bl','best','wait','spoil','mc','kp'],SN={ALL:'Semua',on:'Masih',done:'Tamat',save:'Tabungan',bl:'Blacklist',best:'★90+',wait:'⏳ Paling ditunggu',spoil:'📖 Komik tamat',mc:'😡 MC bangsat',kp:'🪓 Kena kapak'},ICO={ALL:'🗂',K:'📖',A:'🎬',D:'🐉',L:'🎭'},GEN=['Action','Fantasi','System/Game','Murim/Kultivasi','Akademi/Sihir','Tycoon','Regresi/Isekai','Harem','Romance','Komedi','Horor','Slice of Life','Dark Fantasy','Sci-Fi','Olahraga'],UN=x=>(CFG[x.c]||CFG.K).u;
 const SEED=[{"c":"K","t":"Academy's Genius Tamer","ch":"49","s":"on","n":""},{"c":"K","t":"After Improperly Licking a Dog, I Became a Billionaire","ch":"158","s":"on","n":""},{"c":"K","t":"Alone Necromancer","ch":"93","s":"on","n":""},{"c":"K","t":"Apex Future Martial Arts","ch":"225","s":"on","n":""},{"c":"K","t":"Apocalypse Super Farm","ch":"78","s":"on","n":""},{"c":"K","t":"Artifact-Devouring Player","ch":"31","s":"on","n":""},{"c":"K","t":"Became a Part-Time Employee for Gods (Albanara of the Gods)","ch":"77","s":"on","n":""},{"c":"K","t":"Boundless Necromancer","ch":"90","s":"on","n":""},{"c":"K","t":"Brave X Devil Queen","ch":"86","s":"on","n":""},{"c":"K","t":"Chronicles of Demon Faction","ch":"171","s":"on","n":""},{"c":"K","t":"Cosmic Heavenly Demon 3077","ch":"72","s":"on","n":""},{"c":"K","t":"Crown Prince That Sells Medicine","ch":"66","s":"on","n":""},{"c":"K","t":"Debuff Master","ch":"44","s":"on","n":""},{"c":"K","t":"Disastrous Necromancer","ch":"187","s":"on","n":"Catatan: 199 cuma di-skip"},{"c":"K","t":"Drug Devourer","ch":"114","s":"on","n":""},{"c":"K","t":"Eleceed","ch":"427","s":"on","n":""},{"c":"K","t":"Esteemed Female Masters All Want to Possess Me","ch":"","s":"on","n":"Komik Harem Keren (belum mulai)"},{"c":"K","t":"Even the Supreme One Has Never Been a Dad Before","ch":"35","s":"on","n":""},{"c":"K","t":"Evil Dragon Is Reincarnated! Revenge Begins at the Age of Five","ch":"120","s":"on","n":""},{"c":"K","t":"Evolution Begins with a Big Tree","ch":"381","s":"on","n":""},{"c":"K","t":"Evolution from Carp to Divine Dragon","ch":"42","s":"on","n":""},{"c":"K","t":"From Goblin to Goblin God","ch":"50","s":"on","n":""},{"c":"K","t":"Genius of the Unique Lineage","ch":"84","s":"on","n":""},{"c":"K","t":"God Emperor Descend","ch":"34","s":"on","n":""},{"c":"K","t":"Han Dae Sung Returned From Hell","ch":"90","s":"on","n":""},{"c":"K","t":"Hard Carry Supporter","ch":"73","s":"on","n":""},{"c":"K","t":"Heir of Mythical Heroes","ch":"68","s":"on","n":""},{"c":"K","t":"Hoarding in Hell","ch":"60","s":"on","n":""},{"c":"K","t":"Hunter World's Gardener","ch":"35","s":"on","n":""},{"c":"K","t":"I Am the Strongest Transcendent","ch":"37","s":"on","n":""},{"c":"K","t":"I Awoke as a God After Auto Battling for a Million Years (Idle Player Returns as a God)","ch":"22","s":"on","n":""},{"c":"K","t":"I Became a Renowned Family's Sword Prodigy","ch":"128","s":"on","n":""},{"c":"K","t":"I Become Invincible Black Dragon Boss at the Start","ch":"100","s":"on","n":""},{"c":"K","t":"I Become the Genius Bastard","ch":"54","s":"on","n":""},{"c":"K","t":"I Can Summon God","ch":"83","s":"on","n":""},{"c":"K","t":"I Contracted Myself","ch":"76","s":"on","n":"Kurang seru"},{"c":"K","t":"I Killed an Academy Player","ch":"103","s":"on","n":""},{"c":"K","t":"I Really Don't Want to Learn Forbidden Spells","ch":"97","s":"on","n":""},{"c":"K","t":"I Scared the Divine Lord as I Handed Over the Ancient Immortal Pill","ch":"48","s":"on","n":""},{"c":"K","t":"I Took Over the System Players","ch":"70","s":"on","n":""},{"c":"K","t":"I Was More Overpowered Than the Hero, So I Hid My Power!","ch":"71","s":"on","n":"Bahasa Indonesia"},{"c":"K","t":"I Was Trapped on the Same Day for 100,000 Years","ch":"64","s":"on","n":""},{"c":"K","t":"I Will Be Taking a Break for Personal Reasons","ch":"120","s":"on","n":""},{"c":"K","t":"If I Don't Die Soon, I Will Rule the Demon Realm","ch":"107","s":"on","n":""},{"c":"K","t":"Indomitable Martial King","ch":"74","s":"on","n":""},{"c":"K","t":"Infinite Devouring Flower","ch":"42","s":"on","n":"Bahasa Indonesia"},{"c":"K","t":"Infinite Level Murim","ch":"236","s":"on","n":""},{"c":"K","t":"It All Starts With Trillions of Nether Currency","ch":"113","s":"on","n":""},{"c":"K","t":"It's Over! The Queen's Soft Rice","ch":"13","s":"on","n":""},{"c":"K","t":"Kidnapped Dragons","ch":"69","s":"on","n":"Bahasa Indonesia (Softkomik)"},{"c":"K","t":"Kill the Hero","ch":"","s":"on","n":""},{"c":"K","t":"Let Me Game in Peace","ch":"129","s":"on","n":""},{"c":"K","t":"Level 1 Player","ch":"101","s":"on","n":""},{"c":"K","t":"Losing Money to Be a Tycoon","ch":"130","s":"on","n":""},{"c":"K","t":"Magic Emperor (Demonic Emperor)","ch":"","s":"on","n":""},{"c":"K","t":"Mr. Zombie","ch":"121","s":"on","n":""},{"c":"K","t":"Murim Login","ch":"250","s":"on","n":""},{"c":"K","t":"My Female Apprentices Are All Big Shots From the Future","ch":"300","s":"on","n":""},{"c":"K","t":"My Lucky Encounter From the Game Turned Into Reality","ch":"73","s":"on","n":""},{"c":"K","t":"My Simulated Path to Immortality","ch":"31","s":"on","n":""},{"c":"K","t":"Nano Machine","ch":"275","s":"on","n":""},{"c":"K","t":"Overgeared","ch":"314","s":"on","n":""},{"c":"K","t":"Overlord of Insects","ch":"45","s":"on","n":""},{"c":"K","t":"Player Who Can't Level Up","ch":"33","s":"on","n":""},{"c":"K","t":"Player Who Returned 10,000 Years Later","ch":"","s":"on","n":""},{"c":"K","t":"Ranker's Return (Remake)","ch":"254","s":"on","n":""},{"c":"K","t":"Regressed Genius Player's Legendary Weapon Creation","ch":"66","s":"on","n":""},{"c":"K","t":"Regressing as the Reincarnated Bastard of the Sword Clan","ch":"55","s":"on","n":""},{"c":"K","t":"Regressing with the King's Power","ch":"60","s":"on","n":""},{"c":"K","t":"Return of the Legend","ch":"115","s":"on","n":""},{"c":"K","t":"Revenge of the Iron-Blooded Hound","ch":"160","s":"on","n":""},{"c":"K","t":"Scoring the Sacred Body of the Ancients from the Get-Go","ch":"92","s":"on","n":""},{"c":"K","t":"Seoul Station Druid","ch":"47","s":"on","n":""},{"c":"K","t":"Seoul Station Necromancer","ch":"128","s":"on","n":""},{"c":"K","t":"Shut Up, Evil Dragon! I Don't Want to Raise a Child With You Anymore","ch":"122","s":"on","n":"Rating tinggi (5 hati)"},{"c":"K","t":"Solo Farming in the Tower","ch":"99","s":"on","n":""},{"c":"K","t":"SSS-Class Suicide Hunter","ch":"75","s":"on","n":""},{"c":"K","t":"Starting to Be Rich Today (Richest Man)","ch":"30","s":"on","n":"Berbayar · link Manhwaindo"},{"c":"K","t":"Super God Pet Shop","ch":"120","s":"on","n":""},{"c":"K","t":"Superhuman Battlefield","ch":"127","s":"on","n":""},{"c":"K","t":"The Apex of Dragon Mastery","ch":"63","s":"on","n":""},{"c":"K","t":"The Chronicles of the Lazy Sovereign","ch":"39","s":"on","n":""},{"c":"K","t":"The Constellation That Returned From Hell","ch":"79","s":"on","n":""},{"c":"K","t":"The Game's Greatest Troll","ch":"55","s":"on","n":""},{"c":"K","t":"The Girl from Random Chatting!","ch":"336","s":"on","n":""},{"c":"K","t":"The Greatest Estate Developer","ch":"177","s":"on","n":""},{"c":"K","t":"The Masters Are Watching Over Me","ch":"39","s":"on","n":""},{"c":"K","t":"The Owner of Building","ch":"15","s":"on","n":""},{"c":"K","t":"The Reincarnation of the Forbidden Archmage","ch":"86","s":"on","n":""},{"c":"K","t":"The Second Eunuch Regains His Manhood","ch":"42","s":"on","n":""},{"c":"K","t":"The Solo Level Max Newbie (Solo Max-Level Newbie)","ch":"125","s":"on","n":""},{"c":"K","t":"The Sword God From a Fallen World","ch":"20","s":"on","n":""},{"c":"K","t":"The Top Ranker's Aspiring Writer Life Manual","ch":"48","s":"on","n":""},{"c":"K","t":"The Unbeatable Dungeon's Lazy Boss","ch":"109","s":"on","n":""},{"c":"K","t":"The World's Best Kunlun","ch":"92","s":"on","n":""},{"c":"K","t":"Took Over the Academy With a Single Sashimi Knife","ch":"78","s":"on","n":""},{"c":"K","t":"Trait Hoarder","ch":"80","s":"on","n":""},{"c":"K","t":"Transcension Academy","ch":"116","s":"on","n":""},{"c":"K","t":"Young Master of the Plutocrat","ch":"98","s":"on","n":""},{"c":"K","t":"Youngest Son of Namgung","ch":"67","s":"on","n":""},{"c":"K","t":"Your Talent Is Mine","ch":"84","s":"on","n":""},{"c":"K","t":"Right Person","ch":"54","s":"on","n":"Perlu dicek judul lengkapnya"},{"c":"K","t":"All My Alter Egos Are Tycoons","ch":"107","s":"save","n":"Favorit"},{"c":"K","t":"Barbarian's Adventure in a Fantasy World","ch":"76","s":"save","n":"Favorit"},{"c":"K","t":"Became the Patron of Villains","ch":"64","s":"save","n":"Favorit"},{"c":"K","t":"Breakers","ch":"104","s":"save","n":"Favorit"},{"c":"K","t":"Dukedom's Legendary Prodigy","ch":"","s":"save","n":"Salin dari TikTok (8.2/10)"},{"c":"K","t":"I'm Going to Destroy This Country","ch":"102","s":"save","n":""},{"c":"K","t":"Infinite Titles","ch":"23","s":"save","n":"Favorit"},{"c":"K","t":"Jungle Juice","ch":"230","s":"save","n":"Side story · favorit"},{"c":"K","t":"Oversummoned, Overpowered and Over It","ch":"88","s":"save","n":"Favorit"},{"c":"K","t":"Reborn in the Water Margin World as the Strongest Wu Dalang","ch":"19","s":"save","n":"Rada gimana gitu · favorit"},{"c":"K","t":"Sandmancer of the Scorched Desert","ch":"","s":"save","n":"Tabung"},{"c":"K","t":"Solo Leveling: Ragnarok","ch":"68","s":"save","n":"Sung Suho"},{"c":"K","t":"SSS-Class Gacha Hunter","ch":"","s":"save","n":"Tipe growth macam-macam"},{"c":"K","t":"Supreme Curse Master","ch":"87","s":"save","n":"Tubuh abadi pertama ampas, akhir lumayan"},{"c":"K","t":"Sword God's Life Stream","ch":"","s":"save","n":"Salin dari TikTok"},{"c":"K","t":"Talent-Swallowing Magician","ch":"","s":"save","n":"Salin dari TikTok (8.3/10)"},{"c":"K","t":"The Dark Magician Transmigrates After 66666 Years","ch":"","s":"save","n":"Salin dari TikTok (8.2/10)"},{"c":"K","t":"The Demon King Overrun by Heroes","ch":"","s":"save","n":"Salin dari TikTok (8.3/10)"},{"c":"K","t":"The Extra's Academy Survival Guide","ch":"133","s":"save","n":"Favorit"},{"c":"K","t":"The Fox-Eyed Villain of the Demon Academy","ch":"60","s":"save","n":"Favorit"},{"c":"K","t":"The Martial Genius Who Remembers Everything","ch":"","s":"save","n":"Salin dari TikTok"},{"c":"K","t":"The Return of the Unrivaled Ranker","ch":"","s":"save","n":"Salin dari TikTok"},{"c":"K","t":"The Shepherd Wizard","ch":"44","s":"save","n":"Favorit"},{"c":"K","t":"The Small World Full of Fun","ch":"41","s":"save","n":"Favorit"},{"c":"K","t":"The Unforgettable Genius Martial Artist","ch":"","s":"save","n":"Salin dari TikTok"},{"c":"K","t":"What a Bountiful Harvest, Demon Lord!","ch":"93","s":"save","n":"Komedi / favorit"},{"c":"K","t":"Yamada-kun and the Seven Witches (Manga)","ch":"121","s":"save","n":"Lanjutan dari versi anime","sid":"yamada"},{"c":"K","t":"The Ultimate Is Assassin","ch":"","s":"save","n":"Perlu dicek judul lengkapnya"},{"c":"K","t":"Auto-Hunting With Clones","ch":"176","s":"done","n":""},{"c":"K","t":"I Have 90 Billion Licking Gold","ch":"529","s":"done","n":""},{"c":"K","t":"My Wife Is From a Thousand Years Ago","ch":"456","s":"done","n":""},{"c":"K","t":"Immortal's Way of Life","ch":"","s":"bl","n":"Makin lama makin sesat"},{"c":"K","t":"Raiden Tomb (kemungkinan Tomb Raider King)","ch":"","s":"bl","n":"Isi sejarah, bikin muak"},{"c":"K","t":"The Lone SSS-Class Summoner","ch":"56","s":"bl","n":""},{"c":"A","t":"Busamen Gachi Fighter","ch":"5","s":"on","n":"","sn":[{"k":"s","n":"Season 1","e":5,"t":0,"d":false}]},{"c":"A","t":"Danjo no Yuujou wa Seiritsu Suru? (Iya, Shinai!!)","ch":"","s":"on","n":"Favorit","sn":[]},{"c":"A","t":"Horimiya","ch":"","s":"done","n":"Sangat direkomendasikan","sn":[]},{"c":"A","t":"Isekai Nonbiri Nouka (Farming Life in Another World)","ch":"","s":"on","n":"","sn":[{"k":"s","n":"Season 1","e":0,"t":0,"d":false},{"k":"s","n":"Season 2","e":0,"t":0,"d":false}]},{"c":"A","t":"Kage no Jitsuryokusha ni Naritakute! (The Eminence in Shadow)","ch":"","s":"on","n":"","sn":[{"k":"s","n":"Season 1","e":0,"t":0,"d":false},{"k":"s","n":"Season 2","e":0,"t":0,"d":false}]},{"c":"A","t":"Kaoru Hana wa Rin to Saku","ch":"","s":"on","n":"Favorit","sn":[{"k":"s","n":"Season 1","e":0,"t":0,"d":false}]},{"c":"A","t":"Otonari no Tenshi-sama ni Itsunomanika Dame Ningen ni Sareteita Ken","ch":"","s":"on","n":"Favorit","sn":[{"k":"s","n":"Season 1","e":0,"t":0,"d":false},{"k":"s","n":"Season 2","e":0,"t":0,"d":false}]},{"c":"A","t":"Saekano: How to Raise a Boring Girlfriend","ch":"","s":"done","n":"Favorit","sn":[]},{"c":"A","t":"Seishun Buta Yarou wa Bunny Girl Senpai no Yume wo Minai","ch":"","s":"done","n":"Movie final belum","sn":[]},{"c":"A","t":"Solo Leveling","ch":"","s":"on","n":"Favorit","sn":[]},{"c":"A","t":"The 100 Girlfriends (Kimi no Koto ga Daidaidaidaidaisuki na 100-nin no Kanojo)","ch":"","s":"on","n":"Catatan: Kentaro/Rentarou","sn":[{"k":"s","n":"Season 1","e":0,"t":0,"d":false},{"k":"s","n":"Season 2","e":0,"t":0,"d":false}]},{"c":"A","t":"Yamada-kun to 7-nin no Majo (Yamada and the Seven Witches)","ch":"","s":"done","n":"S2 belum ada · manga di Tabungan","sn":[{"k":"s","n":"Season 1","e":0,"t":0,"d":false}],"sid":"yamada"},{"c":"D","t":"Above Myriads (Above Ten Thousand People)","ch":"8","s":"on","n":"","sn":[{"k":"s","n":"Season 1","e":8,"t":0,"d":false}]},{"c":"D","t":"Against the Sky Supreme","ch":"216","s":"on","n":"","sn":[{"k":"s","n":"Season 1","e":216,"t":0,"d":false}]},{"c":"D","t":"Best Martial Art","ch":"","s":"on","n":"Perlu dicek judul lengkapnya","sn":[{"k":"s","n":"Season 1","e":0,"t":0,"d":false}]},{"c":"D","t":"Dawang Raoming (Spare Me, Great Lord!)","ch":"","s":"on","n":"Tamat S2","sn":[{"k":"s","n":"Season 1","e":0,"t":0,"d":false},{"k":"s","n":"Season 2","e":0,"t":0,"d":false}]},{"c":"D","t":"Doupo Cangqiong (Battle Through the Heavens)","ch":"167","s":"on","n":"","sn":[{"k":"s","n":"Season 1","e":167,"t":0,"d":false}]},{"c":"D","t":"Heaven Official's Blessing (Tian Guan Ci Fu)","ch":"9","s":"on","n":"","sn":[{"k":"s","n":"Season 1","e":9,"t":0,"d":false}]},{"c":"D","t":"In Search of Gods","ch":"14","s":"on","n":"masih tahap rendah","sn":[{"k":"s","n":"Season 1","e":14,"t":0,"d":false}]},{"c":"D","t":"King of Loose Cultivator","ch":"15","s":"on","n":"","sn":[{"k":"s","n":"Season 1","e":15,"t":0,"d":false}]},{"c":"D","t":"Legend of Martial Immortal","ch":"61","s":"on","n":"","sn":[{"k":"s","n":"Season 1","e":61,"t":0,"d":false}]},{"c":"D","t":"Legends of Immortals","ch":"45","s":"on","n":"","sn":[{"k":"s","n":"Season 1","e":45,"t":0,"d":false}]},{"c":"D","t":"My S-Class Hunter","ch":"153","s":"on","n":"Tamat S1","sn":[{"k":"s","n":"Season 1","e":153,"t":153,"d":false}]},{"c":"D","t":"My Senior Brother Is Too Steady (Big Brother)","ch":"116","s":"on","n":"Masterpiece","sn":[{"k":"s","n":"Season 1","e":116,"t":0,"d":false}]},{"c":"D","t":"Overgoddess","ch":"31","s":"on","n":"","sn":[{"k":"s","n":"Season 1","e":31,"t":0,"d":false}]},{"c":"D","t":"Peerless Battle Spirit","ch":"102","s":"on","n":"","sn":[{"k":"s","n":"Season 1","e":102,"t":0,"d":false}]},{"c":"D","t":"Perfect World","ch":"175","s":"on","n":"","sn":[{"k":"s","n":"Season 1","e":175,"t":0,"d":false}]},{"c":"D","t":"Shrouding the Heavens (Zhe Tian)","ch":"131","s":"on","n":"","sn":[{"k":"s","n":"Season 1","e":131,"t":0,"d":false}]},{"c":"D","t":"Soul Land (Douluo Dalu)","ch":"163","s":"on","n":"Tang San terluka parah","sn":[{"k":"s","n":"Season 1","e":163,"t":0,"d":false}]},{"c":"D","t":"Supreme Above the Sky","ch":"11","s":"on","n":"","sn":[{"k":"s","n":"Season 1","e":11,"t":0,"d":false}]},{"c":"D","t":"Sword of Coming","ch":"","s":"on","n":"","sn":[{"k":"s","n":"Season 1","e":0,"t":0,"d":false}]},{"c":"D","t":"Tales of Demons and Gods","ch":"522","s":"on","n":"","sn":[{"k":"s","n":"Season 1","e":0,"t":0,"d":false},{"k":"s","n":"Season 2","e":0,"t":0,"d":false},{"k":"s","n":"Season 3","e":0,"t":0,"d":false},{"k":"s","n":"Season 4","e":0,"t":0,"d":false},{"k":"s","n":"Season 5","e":0,"t":0,"d":false},{"k":"s","n":"Season 6","e":0,"t":0,"d":false},{"k":"s","n":"Season 7","e":0,"t":0,"d":false},{"k":"s","n":"Season 8","e":0,"t":0,"d":false},{"k":"s","n":"Season 9","e":522,"t":0,"d":false}]},{"c":"D","t":"Tales of Herding Gods","ch":"103","s":"on","n":"Favorit (bintang 5)","sn":[{"k":"s","n":"Season 1","e":103,"t":0,"d":false}]},{"c":"D","t":"The Richest Man in Game","ch":"","s":"on","n":"","sn":[{"k":"s","n":"Season 1","e":0,"t":0,"d":false}]},{"c":"D","t":"Throne of Seal (Shen Yin Wangzuo)","ch":"175","s":"on","n":"","sn":[{"k":"s","n":"Season 1","e":175,"t":0,"d":false}]},{"c":"D","t":"Wu Dong Qian Kun (Martial Universe)","ch":"","s":"on","n":"Tamat S5","sn":[{"k":"s","n":"Season 1","e":0,"t":0,"d":false},{"k":"s","n":"Season 2","e":0,"t":0,"d":false},{"k":"s","n":"Season 3","e":0,"t":0,"d":false},{"k":"s","n":"Season 4","e":0,"t":0,"d":false},{"k":"s","n":"Season 5","e":0,"t":0,"d":false}]},{"c":"D","t":"Xian Wu Chuan (Legend of Xianwu)","ch":"22","s":"on","n":"","sn":[{"k":"s","n":"Season 1","e":0,"t":0,"d":false},{"k":"s","n":"Season 2","e":22,"t":0,"d":false}]},{"c":"D","t":"Yi Nian Yong Heng (A Will Eternal)","ch":"19","s":"on","n":"Kemunculan Xiaochun","sn":[{"k":"s","n":"Season 1","e":0,"t":0,"d":false},{"k":"s","n":"Season 2","e":0,"t":0,"d":false},{"k":"s","n":"Season 3","e":0,"t":0,"d":false},{"k":"s","n":"Season 4","e":19,"t":0,"d":false}]},{"c":"X","t":"Beautiful Days","ch":"101","s":"on","n":""},{"c":"X","t":"First Class to the Abyss","ch":"11","s":"on","n":"Melayani pria"},{"c":"X","t":"Get Out of Here","ch":"16","s":"on","n":"Pemilik apartemen"},{"c":"X","t":"Glorious Homecoming","ch":"4","s":"on","n":""},{"c":"X","t":"Greed Game","ch":"2","s":"on","n":""},{"c":"X","t":"Heart Level","ch":"47","s":"on","n":""},{"c":"X","t":"I Will Protect You","ch":"50","s":"on","n":""},{"c":"X","t":"It's Okay Because We Are Family","ch":"51","s":"on","n":""},{"c":"X","t":"Keep This Secret From Mom","ch":"5","s":"on","n":""},{"c":"X","t":"Like Father, Like Son","ch":"43","s":"on","n":""},{"c":"X","t":"Madam","ch":"117","s":"on","n":"Menarik (4 hati)"},{"c":"X","t":"Milf Hunter From Another World","ch":"6","s":"on","n":""},{"c":"X","t":"Mom Instead of Daughter","ch":"","s":"done","n":"S1 Tamat"},{"c":"X","t":"Mom, Eat First!","ch":"","s":"on","n":""},{"c":"X","t":"Mother and Daughter Home","ch":"27","s":"on","n":""},{"c":"X","t":"My Harem Grows So Large","ch":"","s":"on","n":"Baru"},{"c":"X","t":"My Life Is a Piece of Cake","ch":"35","s":"on","n":""},{"c":"X","t":"New Family Is So Nice to Me","ch":"126","s":"done","n":""},{"c":"X","t":"Panty Note","ch":"180","s":"on","n":""},{"c":"X","t":"Runaway Wife","ch":"94","s":"on","n":""},{"c":"X","t":"Secret Class","ch":"321","s":"on","n":""},{"c":"X","t":"Sex Stopwatch","ch":"64","s":"on","n":""},{"c":"X","t":"Staying with Ajumma","ch":"42","s":"on","n":""},{"c":"X","t":"Supervisor Access","ch":"95","s":"on","n":""},{"c":"X","t":"To Save Seven Villainesses, I Went Full Harem!","ch":"80","s":"save","n":"Ada di daftar Tabung (18+)"},{"c":"X","t":"Wo Mei Zhou Yige Xin Shenfen","ch":"110","s":"on","n":""},{"c":"X","t":"Your Mom the Best","ch":"15","s":"on","n":""}];
 const $=i=>document.getElementById(i),K='daftar-komik-v1';
 let cloud=false,PASS='';try{PASS=localStorage.getItem('komik-pass')||''}catch(e){}
-/* GitHub sync (data + foto langsung ke repo, tanpa server/VPS) */
-// ponytail: single photos/ folder caps at 1,000 files via Contents API; switch to YYYY-MM/ subfolders or Git Trees API if you pass 1,000 photos.
 let ghSha=null,ghQ=Promise.resolve();
 const ghSeq=fn=>(ghQ=ghQ.then(fn,fn));
 function ghCfg(){try{return JSON.parse(localStorage.getItem('komik-gh')||'{}')}catch(e){return{}}}
@@ -405,23 +500,28 @@ async function ghPush(){return ghSeq(async()=>{const content=b64Enc(JSON.stringi
 async function api(u,o={}){for(let i=0;i<2;i++){const r=await fetch(u,{...o,headers:{...(o.headers||{}),'x-pass':PASS}});if(r.status!==401)return r;const p=prompt('Kode akses Komikku:');if(!p)return r;PASS=p;try{localStorage.setItem('komik-pass',p)}catch(e){}}return{ok:false,status:401}}
 async function upl(du){if(ghOn()){try{return await ghUpl(du)}catch(e){toast('Gagal upload ke GitHub: '+(e.message||e));return du}}try{const b=await(await fetch(du)).blob(),r=await api('/api/photo',{method:'POST',headers:{'content-type':b.type||'image/jpeg'},body:b});if(!r.ok)throw 0;return(await r.json()).url}catch(e){return du}}
 let S2=false,pt;function push(){if(ghOn()){clearTimeout(pt);pt=setTimeout(()=>ghPush().catch(e=>{ghMsg('Gagal sinkron: '+(e.message||e));toast('Gagal sinkron ke GitHub')}),1500);return}if(!cloud)return;clearTimeout(pt);pt=setTimeout(async()=>{try{const r=await api('/api/data',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({v:APP_REV,data,pod})});if(!r.ok)throw 0}catch(e){toast('Gagal sinkron ke cloud')}},800)}
-async function cloudInit(manual){if(ghOn()){const c=ghCfg();ghMsg('Menghubungkan ke '+c.o+'/'+c.r+'…');try{const r=await ghReq('komikku-data.json');let has=false;if(r.status===200){const f=await r.json();ghSha=f.sha;const j=JSON.parse(b64Dec(f.content));has=j&&Array.isArray(j.data);if(has&&!S2){data=j.data;data.forEach(fix);clr();if(Array.isArray(j.pod))pod=j.pod;render()}}else if(r.status===404){ghSha=null}else{const e=await r.json().catch(()=>({}));throw new Error(e.message||'GitHub '+r.status)}let ch=!has||S2;S2=false;for(const x of data)if(x.p&&x.p.startsWith('data:')){x.p=await upl(x.p);ch=true}if(ch){try{localStorage.setItem(K,JSON.stringify(data))}catch(e){}await ghPush();render();toast('Tersinkron ke GitHub')}else{try{localStorage.setItem(K,JSON.stringify(data))}catch(e){}ghMsg('Terhubung ke '+c.o+'/'+c.r);if(manual)toast('Terhubung ke GitHub')}}catch(e){ghMsg('Gagal: '+(e.message||e));if(manual)toast('GitHub gagal: '+(e.message||e))}return}
-try{const r=await api('/api/data');if(!r.ok)return;const j=await r.json();cloud=true;const has=j&&Array.isArray(j.data);
- if(has&&!S2){data=j.data;data.forEach(fix);clr();if(Array.isArray(j.pod))pod=j.pod;render()}
- let ch=!has||S2;S2=false;for(const x of data)if(x.p&&x.p.startsWith('data:')){x.p=await upl(x.p);ch=true}
+async function cloudInit(manual){if(ghOn()){const c=ghCfg();ghMsg('Menghubungkan ke '+c.o+'/'+c.r+'…');try{const r=await ghReq('komikku-data.json');let has=false;if(r.status===200){const f=await r.json();ghSha=f.sha;const j=JSON.parse(b64Dec(f.content));has=!!(j&&Array.isArray(j.data)&&j.data.length);if(has){data=j.data;data.forEach(fix);data.forEach(shFill);clr();if(Array.isArray(j.pod))pod=j.pod;try{localStorage.setItem('daftar-komik-pod',JSON.stringify(pod))}catch(e){}render()}}else if(r.status===404){ghSha=null}else{const e=await r.json().catch(()=>({}));throw new Error(e.message||'GitHub '+r.status)}let ch=!has;S2=false;for(const x of data)if(x.p&&x.p.startsWith('data:')){x.p=await upl(x.p);shPush(x);ch=true}if(ch){try{localStorage.setItem(K,JSON.stringify(data))}catch(e){}await ghPush();render();toast('Tersinkron ke GitHub')}else{try{localStorage.setItem(K,JSON.stringify(data))}catch(e){}ghMsg('Terhubung ke '+c.o+'/'+c.r+' ('+data.length+' judul)');if(manual)toast('Terhubung ke GitHub ('+data.length+' judul)')}}catch(e){ghMsg('Gagal: '+(e.message||e));if(manual)toast('GitHub gagal: '+(e.message||e))}return}
+try{const r=await api('/api/data');if(!r.ok)return;const j=await r.json();cloud=true;const has=!!(j&&Array.isArray(j.data)&&j.data.length);
+ if(has){data=j.data;data.forEach(fix);data.forEach(shFill);clr();if(Array.isArray(j.pod))pod=j.pod;render()}
+ let ch=!has;S2=false;for(const x of data)if(x.p&&x.p.startsWith('data:')){x.p=await upl(x.p);shPush(x);ch=true}
  if(ch){save();render();toast('Data tersinkron ke cloud')}else try{localStorage.setItem(K,JSON.stringify(data))}catch(e){}}catch(e){}}
 let data=[],cat='ALL',eid=null,photo=null,fst='ALL',fg='',KM=null,mg=[],unl=false,bkSnz=false;
 let UL=false,VM=false;const vd=()=>data.filter(x=>VM?x.c==='X':x.c!=='X'),ck=()=>VM?[]:Object.keys(CATS).filter(k=>k!=='X');
 /* ===== v1.1: status, riwayat, seri, genre, statistik, backup ===== */
 function kin(x){if(!x.sid)return[];if(!KM){KM={};data.forEach(d=>{if(d.sid)(KM[d.sid]=KM[d.sid]||[]).push(d)})}return(KM[x.sid]||[]).filter(p=>p!==x)}
+/* ===== v2.1: komik & anime satu judul berbagi foto/posisi/deskripsi/genre/rating; link & progres tetap terpisah ===== */
+let cpv=null;
+const SH=['p','cp','w','g','r','hr'],cl=v=>v&&typeof v==='object'?JSON.parse(JSON.stringify(v)):v,has=(k,v)=>k==='r'||k==='hr'?v>0:!emp(v);
+function shFill(a){const G=[a,...kin(a)];if(G.length<2)return;SH.forEach(k=>{const s=G.find(z=>has(k,z[k]));if(s)G.forEach(z=>{if(!has(k,z[k])){z[k]=cl(s[k]);if(k==='r')z.rt=s.rt}})})}
+function shPush(o){kin(o).forEach(z=>{SH.concat('rt').forEach(k=>z[k]=cl(o[k]))})}
 const spoil=x=>(CFG[x.c]||CFG.K).parts.length>0&&x.s==='on'&&kin(x).some(p=>p.c==='K'&&p.s==='done');
-const inSt=(x,k)=>k==='ALL'||(k==='best'?x.r>=NOM:k==='wait'?!!x.pw:k==='spoil'?spoil(x):x.s===k);
+const inSt=(x,k)=>k==='ALL'||(k==='mc'?!!x.mc:k==='kp'?!!x.kp:k==='best'?x.r>=NOM:k==='wait'?!!x.pw:k==='spoil'?spoil(x):x.s===k);
 function logP(x,o,n){const now=Date.now(),h=x.h=x.h||[],l=h[h.length-1];
  if(l&&new Date(l.t).toDateString()===new Date(now).toDateString()){l.t=now;l.ch=n;if(l.p===l.ch)h.pop()}else h.push({t:now,p:o,ch:n});
  if(h.length>300)h.splice(0,h.length-300);x.u=now}
 function agoS(t){const a=new Date(t),b=new Date();a.setHours(0,0,0,0);b.setHours(0,0,0,0);const d=Math.round((b-a)/864e5);return d<=0?'hari ini':d===1?'kemarin':d<7?d+' hari lalu':d<30?Math.floor(d/7)+' mgg lalu':d<365?Math.floor(d/30)+' bln lalu':Math.floor(d/365)+' thn lalu'}
 function fdate(t){const d=new Date(t),n=new Date();return d.toLocaleDateString('id-ID',d.getFullYear()!==n.getFullYear()?{day:'numeric',month:'short',year:'numeric'}:{day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}
-function meta(x){return(x.pw?'<b class="pwt">⏳ Paling ditunggu</b> · ':'')+NM[x.c]+(x.hr?' · '+'❤'.repeat(x.hr):'')+(x.s!=='on'?' · '+ST[x.s]:'')+(x.ch?' · '+UN(x)+' '+x.ch:'')+snS(x)+(x.u?'<span class="ago"> · '+agoS(x.u)+'</span>':'')+lk(x)}
+function meta(x){return(x.pw?'<b class="pwt">⏳ Paling ditunggu</b> · ':'')+NM[x.c]+(x.mc?' · <b class="mcb">😡 MC bangsat</b>':'')+(x.kp?' · <b class="kpb">🪓 Kena kapak</b>':'')+(x.col==='c'?' · 🎨':x.col==='b'?' · ◼ B&W':'')+(x.hr?' · '+'❤'.repeat(x.hr):'')+(x.s!=='on'?' · '+ST[x.s]:'')+(x.ch?' · '+UN(x)+' '+x.ch:'')+snS(x)+(x.u?'<span class="ago"> · '+agoS(x.u)+'</span>':'')+lk(x)}
 function bdg(x){if(!kin(x).length)return'';return spoil(x)?'<span class="sbd hot">📖 Komik tamat</span>':'<span class="sbd">🔗 '+[...new Set(kin(x).map(z=>NM[z.c]))].join(' · ')+'</span>'}
 
 /* genre */
@@ -437,11 +537,11 @@ $('f_gc').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=
 $('f_ga').onclick=()=>gAdd($('f_gi').value);
 $('f_gi').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();gAdd($('f_gi').value)}};
 $('f_gs').onclick=()=>{const g=guessG($('f_t').value);if(!g.length){toast('Belum ada saran untuk judul ini');return}g.forEach(t=>{if(!mg.includes(t))mg.push(t)});gcR()};
-$('gbulk').onclick=()=>{const L=data.filter(x=>!(x.g||[]).length&&(UL||x.c!=='X'));if(!L.length){toast('Semua judul sudah punya genre');return}
+$('gbulk').onclick=()=>{data.forEach(shFill);const L=data.filter(x=>!(x.g||[]).length&&(UL||x.c!=='X'));if(!L.length){toast('Semua judul sudah punya genre');return}
  if(!confirm('Tebak genre dari judul untuk '+L.length+' judul yang masih kosong? Tebakannya kasar, bisa diubah lagi lewat Edit.'))return;
- let c=0;L.forEach(x=>{const g=guessG(x.t);if(g.length){x.g=g;c++}});save();render();toast(c+' judul diberi genre')};
-$('gs').onchange=e=>{fg=e.target.value;render()};
-$('stabs').onclick=e=>{const b=e.target.closest('[data-f]');if(b){fst=b.dataset.f;render()}};
+ let c=0;L.forEach(x=>{const g=guessG(x.t);if(g.length){x.g=g;shPush(x);c++}});save();render();toast(c+' judul diberi genre')};
+$('gs').onchange=e=>{const v=e.target.value;vt(()=>{fg=v;render()})};
+$('stabs').onclick=e=>{const b=e.target.closest('[data-f]');if(b)vt(()=>{fst=b.dataset.f;render()})};
 
 /* seri anime <-> komik */
 function findT(q,ex){const v=q.toLowerCase(),L=data.filter(d=>d.id!==ex&&(UL||d.c!=='X')),e=L.find(d=>d.t.toLowerCase()===v);if(e)return e;const m=L.filter(d=>d.t.toLowerCase().includes(v));return m.length===1?m[0]:null}
@@ -522,7 +622,7 @@ ATURAN UPDATE (wajib tiap ada fitur/field baru):
 2) Naikkan APP_REV. Backup lama harus tetap bisa dipulihkan: tambahkan nilai default di fix().
 3) Tampilkan field baru di dsc() supaya muncul di pratinjau pulihkan.
 4) Jangan pernah mengurangi chapter/progres atau menghapus judul saat Gabung. */
-const APP_REV=7,UNDO='komik-undo';
+const APP_REV=10,UNDO='komik-undo';
 /*MRG-START*/
 const nu=v=>+v||0,emp=v=>v==null||v===''||(Array.isArray(v)&&!v.length);
 function mrgParts(a,b){const key=p=>p.k+'|'+String(p.n||'').trim().toLowerCase(),m=new Map();
@@ -538,7 +638,7 @@ function mrgItem(a,b){const o={...a},nb=nu(b.u)>nu(a.u);
   else if(k==='h'){const m=new Map();[...(av||[]),...(bv||[])].forEach(e=>m.set(e.t+'|'+e.ch,e));o.h=[...m.values()].sort((x,y)=>x.t-y.t).slice(-300)}
   else if(k==='g'){o.g=[...new Set([...(av||[]),...(bv||[])])]}
   else if(k==='sn'){o.sn=mrgParts(av,bv)}
-  else if(k==='hr'){o.hr=Math.max(nu(av),nu(bv))}else if(k==='pw'){o.pw=!!(av||bv)}
+  else if(k==='hr'){o.hr=Math.max(nu(av),nu(bv))}else if(k==='pw'||k==='mc'||k==='kp'){o[k]=!!(av||bv)}
   else if(emp(av)||(nb&&!emp(bv)))o[k]=bv}
  return o}
 function mrgPlan(cur,inc){const nk=x=>x.c+'|'+x.t.trim().toLowerCase(),byId=new Map(cur.map(x=>[x.id,x])),byT=new Map(cur.map(x=>[nk(x),x])),add=[],upd=[],same=[],seen=new Map();
@@ -546,7 +646,7 @@ function mrgPlan(cur,inc){const nk=x=>x.c+'|'+x.t.trim().toLowerCase(),byId=new 
  seen.forEach((m,a)=>JSON.stringify(m)===JSON.stringify(a)?same.push(a):upd.push({a,m}));
  return{add,upd,same}}
 /*MRG-END*/
-const FL={t:'judul',c:'kategori',s:'status',r:'rating',n:'catatan',l:'link',p:'foto',g:'genre',w:'alasan',sid:'tautan'},nmX=x=>x.c==='X'&&!UL?'Judul 18+':x.t;
+const FL={t:'judul',c:'kategori',s:'status',r:'rating',n:'catatan',l:'link',p:'foto',g:'genre',w:'alasan',sid:'tautan',cp:'posisi cover',col:'warna',mc:'MC bangsat',kp:'kena kapak'},nmX=x=>x.c==='X'&&!UL?'Judul 18+':x.t;
 function dsc(a,m){const r=[];
  if(nu(m.ch)!==nu(a.ch))r.push(UN(m)+' '+nu(a.ch)+' → '+nu(m.ch));
  const ps=(m.sn||[]).length-(a.sn||[]).length;if(ps>0)r.push('+'+ps+' season/movie/OVA');else if(JSON.stringify(m.sn)!==JSON.stringify(a.sn))r.push('progres season');
@@ -567,7 +667,7 @@ function rgOpen(d,pd){const p=mrgPlan(data,d);RGP={d,pd,p};
 <div class="row"><button class="b p" id="rg">Gabung</button><button class="b" id="rt">Timpa semua</button><button class="b" id="rx">Batal</button></div>`;
  $('rm').classList.add('on')}
 function snap(){try{localStorage.setItem(UNDO,JSON.stringify({t:Date.now(),v:APP_REV,data:data.map(x=>x.p&&x.p.startsWith('data:')?{...x,p:''}:x),pod}));return true}catch(e){return confirm('Salinan otomatis gagal disimpan (memori penuh). Lanjut tanpa bisa dibatalkan?')}}
-function rgDone(m){save();sp();render();$('rm').classList.remove('on');RGP=null;toast(m)}
+function rgDone(m){data.forEach(shFill);save();sp();render();$('rm').classList.remove('on');RGP=null;toast(m)}
 $('rm').onclick=e=>{const id=e.target.id;if(e.target===$('rm')||id==='rx'){$('rm').classList.remove('on');RGP=null;return}
  if(!RGP)return;const{d,pd,p}=RGP;
  if(id==='rg'){if(!snap())return;const ix=new Map(data.map((x,i)=>[x,i]));p.upd.forEach(u=>{data[ix.get(u.a)]=u.m});
@@ -683,11 +783,11 @@ function seed(){return SEED.map((o,i)=>({id:'s'+i,c:o.c,t:o.t,ch:o.ch||'',s:o.s|
 function load(){let d=null,v=3;try{const s=localStorage.getItem(K);if(s)d=JSON.parse(s);v=+localStorage.getItem(K+'-ver')||(localStorage.getItem(K+'-r10')==='1'?2:1)}catch(e){}
  try{if(!localStorage.getItem('komik-s2')){if(Array.isArray(d)&&d.length){data=d;snap()}d=null;S2=true;localStorage.setItem('komik-s2','1')}}catch(e){}
  if(Array.isArray(d)){if(v<3)d.forEach(x=>x.r=(+x.r||0)*(v<2?20:10));if(v<4)d.forEach(back18);data=d}else data=seed();
- data.forEach(fix);clr();hpApply();save();try{localStorage.setItem(K+'-ver','5')}catch(e){}}
+ data.forEach(fix);data.forEach(shFill);clr();hpApply();KM=null;try{localStorage.setItem(K,JSON.stringify(data));localStorage.setItem(K+'-ver','5')}catch(e){}}
 /* hati -> rating: 5 hati = 100, urutan array = urutan dinilai (yang duluan menang seri) */
 const HP=[['Shut Up, Evil Dragon! I Don\'t Want to Raise a Child With You Anymore',5],['My Senior Brother Is Too Steady (Big Brother)',5],['Tales of Herding Gods',5],['Madam',4]];
 function hpApply(){try{if(localStorage.getItem('komik-hp1'))return;const t0=Date.now()-1e4;HP.forEach(([t,h],i)=>{const x=data.find(d=>d.t===t);if(x&&!x.r&&!x.hr){x.hr=h;x.r=h*20;x.rt=t0+i}});localStorage.setItem('komik-hp1','1')}catch(e){}}
-function save(){KM=null;try{localStorage.setItem(K,JSON.stringify(data))}catch(e){if(!cloud)alert('Penyimpanan penuh. Salin backup lalu hapus beberapa foto.')}push()}
+function save(){KM=null;try{localStorage.setItem(K,JSON.stringify(data))}catch(e){if(!cloud&&!ghOn())alert('Penyimpanan penuh. Salin backup lalu hapus beberapa foto.')}push()}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function url(x){if(x.l&&/^https?:\/\//.test(x.l))return x.l;return'https://www.google.com/search?q='+encodeURIComponent(x.t+((CFG[x.c]||CFG.K).parts.length?' nonton sub indo':' baca komik'))}
 let sig='',lsig='',bump=null;
@@ -698,33 +798,58 @@ const MAPN={H:'Harem keren',R:'Rada gimana'};
 function back18(x){if(x.c!=='K'||!x.n)return;const t=x.n.split(' · ');if(!t.includes('18+'))return;x.c='X';x.n=t.filter(z=>z!=='18+').join(' · ')}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2400)}
 const WHY={'The Shepherd Wizard':'Baru Ch 22 tapi sudah langsung dapat nilai penuh. Awalnya terasa segar dan bikin susah berhenti baca.','What a Bountiful Harvest, Demon Lord':'Bintang 5 dan sudah sampai Ch 80 tanpa kendor. Ceritanya enak diikuti terus dan tidak bikin bosan.','New Family Is So Nice to Me':'Bertahan di nilai penuh sampai Ch 123. Itu tanda ceritanya konsisten dari awal sampai sekarang.','Madam':'Kamu sendiri menandainya menarik, dan nilainya tetap penuh sampai Ch 117.','Tales of Herding Gods':'Sampai Eps 92 makin seru, apalagi sekarang perang sudah pecah. Wajar kalau dapat nilai penuh.','Ni Yi Yong Heng S4':'Baru 3 episode tapi langsung dapat nilai penuh, terutama karena kemunculan Xiaochun.','Reborn in the Water Margin World as the Strongest Wu Dalang':'Baru Ch 19 tapi nilainya sudah penuh. Rekomendasi dari TikTok ini terbukti kena.'};
-async function aiFill(x){const q=('Kamu membantu mengisi daftar komik/donghua pribadi, bahasa Indonesia santai. Data: judul '+JSON.stringify(x.t)+', kategori '+NM[x.c]+', progres '+(x.ch||'-')+', rating pemilik '+x.r+'/100, catatan pemilik '+JSON.stringify(x.n||'-')+'. Tulis w: 2-3 kalimat kenapa judul ini pantas dapat rating segitu, berdasarkan data itu dan hal yang kamu yakin benar tentang judulnya; jangan mengarang detail cerita. Tulis n: catatan singkat maksimal 8 kata. Balas hanya JSON {"w":"","n":""}.');
+const AI_M=['gemini-3.5-flash-lite','gemini-3.8-flash'];
+const aiKey=()=>{try{return(localStorage.getItem('komik-ai')||'').trim()}catch(e){return''}};
+const aiMsg=s=>{const e=$('aist');if(e)e.textContent=s};
+async function aiCall(q,js=true){const k=aiKey();if(!k)throw new Error('Isi Gemini API Key dulu di Pengaturan (⚙)');
+ let last;for(const m of AI_M){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':k},body:JSON.stringify({contents:[{parts:[{text:q}]}],...(js?{generationConfig:{responseMimeType:'application/json'}}:{})})});
+  const j=await r.json().catch(()=>({}));
+  if(r.ok){const t=(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts||[]).map(p=>p.text||'').join('').trim();if(t)return t;throw new Error('Jawaban AI kosong')}
+  if(r.status===404||r.status===503){last=new Error(j.error&&j.error.message||'Server AI sibuk ('+r.status+')');continue}
+  if(r.status===429){const e=new Error('Batas gratis AI tercapai, tunggu 1 menit lalu coba lagi');e.rate=true;throw e}
+  if(r.status===400||r.status===401||r.status===403)throw new Error('API Key Gemini tidak valid / ditolak');
+  throw new Error(j.error&&j.error.message||'AI gagal ('+r.status+')')}
+ throw last||new Error('Model AI tidak tersedia')}
+async function aiFill(x){const g=CFG[x.c]||CFG.K,q='Kamu membantu mengisi daftar komik/anime pribadi, bahasa Indonesia santai. Judul: '+JSON.stringify(x.t)+', kategori: '+NM[x.c]+', progres: '+(x.ch||'-')+', rating pemilik: '+(x.r||'-')+'/100. Isi hanya hal yang kamu yakin benar, jangan mengarang. Balas HANYA JSON: {"w":"sinopsis 2-3 kalimat tanpa spoiler + kenapa seru","n":"catatan maks 8 kata","g":["maks 3 genre dari: '+GEN.join(', ')+'"]'+(g.parts.length?',"sn":[{"k":"s|m|o|x","n":"nama, mis. Season 1 / Movie: Judul","t":jumlahEpisode,"catatan":"t=0 untuk movie"}]':'')+'}';
+ if(aiKey()){const t=await aiCall(q,true),m=t.match(/\{[\s\S]*\}/);if(!m)throw new Error('Format jawaban AI tidak terbaca');return JSON.parse(m[0])}
  const sm=window.claude&&await claude.use('sample');if(sm)return sm.json(q);
- const r=await api('/api/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt:q})});if(!r.ok)throw 0;
- const m=((await r.json()).text||'').match(/\{[\s\S]*\}/);return JSON.parse(m[0])}
-function whyHTML(x){const p=kin(x),hh=(x.h||[]).slice(-6).reverse();let ins='';
+ if(cloud){const r=await api('/api/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt:q})});if(!r.ok)throw new Error('Server AI gagal');const m=((await r.json()).text||'').match(/\{[\s\S]*\}/);return JSON.parse(m[0])}
+ throw new Error('Isi Gemini API Key dulu di Pengaturan (⚙)')}
+const aiSn=a=>a.filter(p=>p&&p.n).slice(0,30).map(p=>({k:'smox'.includes(p.k)?p.k:'s',n:String(p.n).slice(0,60),e:0,t:Math.max(0,parseInt(p.t)||0),d:false}));
+function wxt(x){const sn=x.sn||[],ok=p=>p.d||(p.k==='s'&&nu(p.t)>0&&nu(p.e)>=nu(p.t)),dn=sn.filter(ok).length;
+ const mi=Object.keys(CATS).filter(k=>k!=='X'&&k!==x.c&&!kin(x).some(z=>z.c===k));
+ return''+(sn.length?`<div class="ch3">Season · Movie · ${dn}/${sn.length} ditonton</div><div class="tgs">${sn.map((p,i)=>`<button type="button" class="tg${ok(p)?' on':''}" data-sn="${i}">${ok(p)?'✓ ':''}${esc(p.n)}${p.k==='s'&&p.t?' · '+nu(p.e)+'/'+p.t:''}</button>`).join('')}</div>`:'')
+ +(mi.length?`<div class="row" style="flex-wrap:wrap">${mi.map(k=>`<button class="b" data-mk="${k}">＋ Versi ${CATS[k]}</button>`).join('')}</div>`:'')}
+function mkV(x,c){const z={id:lkRid(),c,s:'on',g:[],h:[],sid:'',sn:[],t:x.t,ch:'',r:0,n:'',w:'',l:'',p:'',d:Date.now()};data.unshift(z);link(x,z);KM=null;shPush(x);save();$('wm').classList.remove('on');render();toast('Versi '+CATS[c]+' dibuat, isi link-nya');openM(z.id)}
+function whyHTML(x){const p=kin(x),hh=(x.h||[]).slice(-6).reverse(),rk=x.r>0?rkOf(x):null;let ins='';
  if(spoil(x)){const k=p.find(z=>z.c==='K'&&z.s==='done');ins=`<div class="ins">📖 Komiknya sudah tamat${k.ch?' (Ch '+k.ch+')':''}, sedangkan ${NM[x.c].toLowerCase()} ini baru ${UN(x)} ${x.ch||0}. Penasaran kelanjutannya? Baca komiknya.</div>`}
  else if(x.c==='K'&&x.s==='done'){const a=p.find(z=>(CFG[z.c]||CFG.K).parts.length>0&&z.s==='on');if(a)ins=`<div class="ins">🎬 ${NM[a.c]} “${esc(a.t)}” masih berjalan (${UN(a)} ${a.ch||0}).</div>`}
- return`<div style="--c1:${hue(x)};text-align:center"><div class="av" style="height:120px">${chibi(x)}</div><h2 style="margin:6px 0 2px;font-size:19px">${esc(x.t)}</h2><div class="m"><span class="st">★ ${x.r}</span> · ${NM[x.c]} · ${ST[x.s]}${x.ch?' · '+UN(x)+' '+x.ch:''}${x.u?' · '+agoS(x.u):''}</div></div>${ins}${(x.g||[]).length?`<div class="tgs" style="justify-content:center">${x.g.map(g=>'<span class="tg on">'+esc(g)+'</span>').join('')}</div>`:''}<div class="ch3">Kenapa bagus?</div><p style="margin:0;line-height:1.6">${x.w?esc(x.w):'<span class="m">Belum ada alasan. Tulis sendiri lewat mode Edit, atau minta AI.</span>'}</p>${p.length?`<div class="ch3">Seri</div>${p.map(z=>`<button class="sr2" data-go="${z.id}"><b>${NM[z.c]}</b><span>${esc(z.t)}</span><small>${ST[z.s]}${z.ch?' · '+UN(z)+' '+z.ch:''}</small></button>`).join('')}`:''}${hh.length?`<div class="ch3">Riwayat</div>${hh.map(e=>`<div class="hl2"><span>${fdate(e.t)}</span><b>${UN(x)} ${e.p} → ${e.ch}</b></div>`).join('')}`:''}<div class="row"><button class="b" id="wgo">Buka ↗</button><button class="b" id="wfin">${x.s==='done'?'↺ Masih':'✓ Tamat'}</button><button class="b" id="wed">✎ Edit</button></div><div class="row"><button class="b p" id="wai">✨ ${x.w?'Tulis ulang':'Minta AI'}</button><button class="b" id="wx">Tutup</button></div>`}
+ const gc=(x.g||[]).map(g=>'<i>'+esc(g)+'</i>').join('')+(x.col?'<i>'+(x.col==='c'?'🎨 Berwarna':'◼ Hitam putih')+'</i>':'')+(x.mc?'<i class="fr">😡 MC bangsat</i>':'')+(x.kp?'<i class="fp">🪓 Kena kapak</i>':'')+(x.s!=='on'?'<i>'+ST[x.s]+'</i>':'');
+ return`<article class="dc" style="--h:${hz(x)}"><h2 class="dct">${esc(x.t)}</h2>
+<div class="dcm"><span>${NM[x.c]}</span><span>${x.ch?UN(x)+' '+x.ch:'Belum mulai'}</span><span class="dcr">${x.r?'★ '+x.r:'Belum dinilai'}</span></div>${gc?`<div class="dcg">${gc}</div>`:''}
+<div class="dcb"><div class="dcp">${x.p?`<img src="${x.p}" alt="" decoding="async" style="object-position:${x.cp?x.cp.x+'% '+x.cp.y+'%':'50% 30%'}">`:`<div class="av">${chibi(x)}</div>`}</div><p class="dcd">${x.w?esc(x.w):'<span class="m">Belum ada deskripsi. Minta AI atau tulis lewat Edit.</span>'}</p></div>
+<div class="dcf"><span>${rk?(rk.ex?(rk.ex==='mc'?'😡 <b>#'+rk.n+'</b> dari '+rk.t+' MC bangsat (dipojokin)':'🪓 <b>#'+rk.n+'</b> dari '+rk.t+' Kena kapak (dipojokin)'):'🏆 <b>#'+rk.n+'</b> dari '+rk.t+' '+NM[x.c]+(rk.w?' · <b>#'+rk.w+'</b> '+(x.col==='c'?'berwarna':'hitam putih'):'')):'Belum masuk ranking'}${x.u?' · '+agoS(x.u):''}</span><button class="b p" id="wgo">Buka ↗</button></div></article>${ins}${p.length?`<div class="ch3">Seri</div>${p.map(z=>`<button class="sr2" data-go="${z.id}"><b>${NM[z.c]}</b><span>${esc(z.t)}</span><small>${ST[z.s]}${z.ch?' · '+UN(z)+' '+z.ch:''}</small></button>`).join('')}`:''}${hh.length?`<div class="ch3">Riwayat</div>${hh.map(e=>`<div class="hl2"><span>${fdate(e.t)}</span><b>${UN(x)} ${e.p} → ${e.ch}</b></div>`).join('')}`:''}${wxt(x)}<div class="row"><button class="b" id="wfin">${x.s==='done'?'↺ Masih':'✓ Tamat'}</button><button class="b" id="wed">✎ Edit</button></div><div class="row"><button class="b p" id="wai">✨ ${x.w?'Tulis ulang':'Minta AI'}</button><button class="b" id="wx">Tutup</button></div>`}
 let wid=null;
-function openWhy(id){const x=data.find(d=>d.id===id);if(!x)return;wid=id;$('wb').innerHTML=whyHTML(x);$('wm').classList.add('on')}
+function openWhy(id){const x=data.find(d=>d.id===id);if(!x)return;wid=id;$('wb').style.setProperty('--wh',hz(x));$('wb').scrollTop=0;$('wm').scrollTop=0;$('wb').innerHTML=whyHTML(x);$('wm').classList.add('on')}
 async function runAI(){const x=data.find(d=>d.id===wid),b=$('wai');b.disabled=true;b.textContent='Menulis…';
- try{const j=await aiFill(x);if(j&&j.w){x.w=String(j.w).trim();if(!x.n&&j.n)x.n=String(j.n).trim();save();render()}}catch(e){toast('AI belum tersedia di sini')}
+ try{const j=await aiFill(x);if(j&&j.w){x.w=String(j.w).trim();if(!x.n&&j.n)x.n=String(j.n).trim();if(Array.isArray(j.g))x.g=[...new Set([...(x.g||[]),...j.g.map(String)])].slice(0,8);if(Array.isArray(j.sn)&&(CFG[x.c]||CFG.K).parts.length)x.sn=mrgParts(x.sn,aiSn(j.sn));shPush(x);save();render();toast('Deskripsi AI terisi')}}catch(e){toast(e&&e.message?e.message:'AI gagal')}
  $('wb').innerHTML=whyHTML(x)}
 $('wm').onclick=e=>{const t=e.target,x=data.find(d=>d.id===wid);if(t===$('wm')||t.id==='wx')$('wm').classList.remove('on');if(t.id==='wai')runAI();
+ const sb=t.closest&&t.closest('[data-sn]');if(sb&&x){const p=(x.sn||[])[+sb.dataset.sn];if(p){if(p.k==='s'&&nu(p.t)>0){p.e=nu(p.e)>=nu(p.t)?0:nu(p.t);p.d=false}else p.d=!p.d;if((CFG[x.c]||CFG.K).w)x.ch=String(x.sn.filter(q=>q.k==='s').reduce((a,q)=>a+nu(q.e),0)||'');save();render();$('wb').innerHTML=whyHTML(x)}return}
+ const mb=t.closest&&t.closest('[data-mk]');if(mb&&x){mkV(x,mb.dataset.mk);return}
  if(t.id==='wgo'&&x)window.open(url(x),'_blank','noopener');
  if(t.id==='wfin'&&x){x.s=x.s==='done'?'on':'done';save();render();$('wb').innerHTML=whyHTML(x);toast(x.s==='done'?'Ditandai tamat':'Kembali ke Masih')}
  if(t.id==='wed'&&x){$('wm').classList.remove('on');openM(x.id)}
  const g=t.closest&&t.closest('[data-go]');if(g)openWhy(g.dataset.go)};
 $('ai').onclick=async()=>{const b=$('ai'),x={t:$('f_t').value.trim(),c:$('f_c').value,ch:$('f_ch').value,r:+$('f_r').value||0,n:$('f_n').value.trim()};if(!x.t){alert('Isi judul dulu.');return}
  b.disabled=true;b.textContent='Menulis…';
- try{const j=await aiFill(x);if(j&&j.w)$('f_w').value=String(j.w).trim();if(!x.n&&j&&j.n)$('f_n').value=String(j.n).trim()}catch(e){toast('AI belum tersedia di sini')}
+ try{const j=await aiFill(x);if(j&&j.w)$('f_w').value=String(j.w).trim();if(!x.n&&j&&j.n)$('f_n').value=String(j.n).trim();if(j&&Array.isArray(j.g)){j.g.forEach(t=>{t=String(t).slice(0,24);if(t&&!mg.includes(t))mg.push(t)});gcR()}if(j&&Array.isArray(j.sn)&&snAD()){snw=mrgParts(snw,aiSn(j.sn));snR();toast('Diisi AI')}}catch(e){toast(e&&e.message?e.message:'AI gagal')}
  b.disabled=false;b.textContent='✨ Isi dengan AI'};
 function fix(x){if(x.w==null)x.w=WHY[x.t]||'';if(MAPN[x.c]){x.n=(x.n?x.n+' · ':'')+MAPN[x.c];x.c='K'}
  if(LEG[x.c]){x.s=LEG[x.c];x.c='K'}if(!ST[x.s])x.s='on';if(!Array.isArray(x.g))x.g=[];if(!Array.isArray(x.h))x.h=[];if(typeof x.sid!=='string')x.sid='';if(!Array.isArray(x.sn))x.sn=[];
  const o=String(x.ch||'').trim(),m=o.match(/\d+/);
  if(o!==(m?m[0]:'')){if(o&&!(x.n||'').includes(o))x.n=(x.n?x.n+' · ':'')+o;x.ch=m?m[0]:''}
- x.r=Math.min(100,Math.max(0,Math.round(+x.r||0)));x.hr=Math.min(5,Math.max(0,Math.round(+x.hr||0)));x.pw=!!x.pw;x.rt=+x.rt||0;return x}
+ x.r=Math.min(100,Math.max(0,Math.round(+x.r||0)));x.hr=Math.min(5,Math.max(0,Math.round(+x.hr||0)));x.pw=!!x.pw;x.mc=!!x.mc;x.kp=!!x.kp;x.col=x.col==='c'||x.col==='b'?x.col:'';x.rt=+x.rt||0;if(!x.cp||typeof x.cp!=='object')delete x.cp;return x}
 const OF=[[/necro|zombie|curse|hell|insect|death/,'necro'],[/hunter|ranker|player|level|solo|dungeon|tower|game|gacha|system/,'hunter'],[/sword|martial|murim|kunlun|namgung|cultivat|immortal|apprentice|blood|wu dalang/,'murim'],[/academy|genius|tamer|wizard|magic|mage|spell/,'academy'],[/tycoon|rich|billionaire|money|estate|plutocrat|nether|prince/,'tycoon'],[/god|summon|divine|heaven|sacred/,'god'],[/farm|harvest|shepherd|goblin|pet shop|medicine|drug/,'farm'],[/dragon|carp|devil|demon|queen|villain|beast/,'dragon']];
 function outfit(t){t=t.toLowerCase();for(const[r,k]of OF)if(r.test(t))return k;return'hunter'}
 function chibi(x){
@@ -742,58 +867,63 @@ function chibi(x){
 function renderChamp(){
  const lab=['🥇 Juara 1','🥈 Juara 2','🥉 Juara 3'],P=top3();
  const card=(x,l,i)=>x?`<div class="pc g${i}" data-id="${x.id}" style="--c1:${hue(x)}"><div class="av">${chibi(x)}</div><b>${esc(x.t)}</b><span class="st">★ ${x.r}</span><small>${l}</small></div>`:`<div class="pc empty"><small>${l}</small><span class="m">Belum ada juara</span></div>`;
- const best=c=>vd().filter(x=>x.c===c&&x.r>0).sort(srt('top'))[0];
+ const best=c=>vd().filter(x=>x.c===c&&x.r>0&&rkIn(x)).sort(srt('top'))[0];
  $('p1').innerHTML=`<div class="ch3">PODIUM</div><div class="podium">${[1,0,2].map(i=>card(P[i],lab[i],i)).join('')}</div><div class="ch3">JUARA KATEGORI</div><div class="champs">${ck().map(c=>card(best(c),NM[c],3)).join('')}</div>`}
 function sub(){const V=vd(),r=V.filter(x=>x.r>0);$('sub').textContent=V.length+' judul · '+V.filter(x=>x.r>=NOM).length+' nominasi · rata-rata '+(r.length?Math.round(r.reduce((a,x)=>a+x.r,0)/r.length):0)}
 const num=x=>{const m=String(x.ch).match(/\d+/);return m?+m[0]:-1};
 const born=x=>x.d||(/^n(\d{12,})$/.test(x.id)?+RegExp.$1:0);
-const rto=x=>x.rt||born(x),top3=()=>vd().filter(x=>x.r>0).reverse().sort((a,b)=>(b.r-a.r)||rto(a)-rto(b)).slice(0,3);
+const rkIn=x=>!(x.mc&&!S.rki.mc)&&!(x.kp&&!S.rki.kp),rto=x=>x.rt||born(x),top3=()=>vd().filter(x=>x.r>0&&rkIn(x)).reverse().sort((a,b)=>(b.r-a.r)||rto(a)-rto(b)).slice(0,3);
 function srt(k){return(a,b)=>k==='new'?(b.u||0)-(a.u||0)||a.t.localeCompare(b.t):k==='old'?((a.u?0:1)-(b.u?0:1))||(a.u||0)-(b.u||0)||a.t.localeCompare(b.t):k==='az'?a.t.localeCompare(b.t):k==='za'?b.t.localeCompare(a.t):k==='most'?num(b)-num(a):k==='least'?((num(a)<0)-(num(b)<0))||num(a)-num(b):(k==='wait'&&((b.pw?1:0)-(a.pw?1:0)))||(b.r-a.r)||rto(a)-rto(b)||num(b)-num(a)||a.t.localeCompare(b.t)}
 let pod;try{pod=JSON.parse(localStorage.getItem('daftar-komik-pod'))}catch(e){}if(!Array.isArray(pod))pod=[null,null,null];
 function sp(){try{localStorage.setItem('daftar-komik-pod',JSON.stringify(pod))}catch(e){}push()}
 function renderNom(){
  const g=id=>vd().find(d=>d.id===id),M=['🥇 Juara 1','🥈 Juara 2','🥉 Juara 3'];
  $('pod').innerHTML=[0,1,2].map(i=>{const x=top3()[i];return`<div><b>${M[i]}</b>${x?esc(x.t)+'<br><span class="st">'+'★ '+x.r+'</span>':'<span class="m">belum ada</span>'}</div>`}).join('');
- const N=vd().filter(x=>x.r>=NOM).sort(srt('top'));
+ const N=vd().filter(x=>x.r>=NOM&&rkIn(x)).sort(srt('top'));
  $('nn').textContent=N.length;$('pwl').innerHTML=vd().filter(x=>x.pw).sort(srt('wait')).map(x=>`<div><span title="${esc(x.t)}">${esc(x.t)}</span><span class="st">${x.hr?'❤'.repeat(x.hr):'★ '+x.r}</span></div>`).join('')||'<p class="m">Belum ada. Tandai lewat Edit.</p>';
  $('nl').innerHTML=N.map(x=>`<div><span title="${esc(x.t)}">${esc(x.t)}</span><span class="st">★ ${x.r}</span></div>`).join('')||'<p class="m">Belum ada komik ★90+.</p>';
 }
 const IC='<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
 const lk=x=>/^https?:\/\//.test(x.l)?`<span class="lk ok">${IC}Link</span>`:`<span class="lk">${IC}Belum</span>`;
 const PAGE=36;let shown=PAGE,curL=[],io;
-const cardH=(x,i)=>`<div class="it${x.id===bump?' bump':''}${x.s==='bl'?' bk':x.s==='done'?' tm':''}${/^https?:\/\//.test(x.l)?' hl':''}" data-id="${x.id}" title="${esc(x.t)}" style="--i:${Math.min(i,14)};--c1:${hue(x)};--h:${hn(x)}"><div class="cd"><div class="ph">${x.p?`<img src="${x.p}" alt="" loading="lazy" decoding="async">`:esc(x.t.trim().charAt(0).toUpperCase())}${x.r?`<span class="rb">${x.r}</span>`:''}${x.s==='done'?'<span class="tmb">✓ Tamat</span>':''}${bdg(x)}<span class="chb${x.ch?'':' z'}">${UN(x)} <i>${x.ch||0}</i></span><span class="pen">📷 Ganti foto</span><span class="go">Tap lagi untuk buka ↗</span><button class="inf" aria-label="Detail">ⓘ</button></div><div class="cx"><div><div class="t">${esc(x.t)}</div><div class="m">${meta(x)}</div>${x.n?`<div class="n">${esc(x.n)}</div>`:''}</div><span class="te">✎ Ubah teks</span></div><span class="zp zl"><b>−</b><i class="zn">${x.ch||0}</i></span><span class="zp zr"><b>+</b><i class="zn">${x.ch||0}</i></span></div><div class="rz" data-rz></div></div>`;
+const cardH=(x,i)=>`<div class="it${x.id===bump?' bump':''}${x.s==='bl'?' bk':x.s==='done'?' tm':''}${x.mc?' mc':''}${/^https?:\/\//.test(x.l)?' hl':''}" data-id="${x.id}" title="${esc(x.t)}" style="--i:${Math.min(i,14)};--c1:${hue(x)};--h:${hz(x)}"><div class="cd"><div class="ph">${x.p?`<img src="${x.p}" alt="" loading="lazy" decoding="async"${x.cp?` style="object-position:${x.cp.x}% ${x.cp.y}%;transform:scale(${x.cp.z})"`:''}>`:esc(x.t.trim().charAt(0).toUpperCase())}${x.r?`<span class="rb">${x.r}</span>`:''}${x.s==='done'?'<span class="tmb">✓ Tamat</span>':''}${bdg(x)}${x.mc||x.kp?`<span class="flg">${x.mc?'<b class="fm">😡 MC bangsat</b>':''}${x.kp?'<b class="fk">🪓 Kena kapak</b>':''}</span>`:''}<span class="chb${x.ch?'':' z'}">${UN(x)} <i>${x.ch||0}</i></span><span class="pen">📷 Ganti foto</span><span class="go">Tap lagi untuk buka ↗</span><button class="inf" aria-label="Detail">ⓘ</button></div><div class="cx"><div><div class="t">${esc(x.t)}</div><div class="m">${meta(x)}</div>${x.n?`<div class="n">${esc(x.n)}</div>`:''}</div><span class="te">✎ Ubah teks</span></div><span class="zp zl"><b>−</b><i class="zn">${x.ch||0}</i></span><span class="zp zr"><b>+</b><i class="zn">${x.ch||0}</i></span></div><div class="rz" data-rz></div></div>`;
 function watchMore(){if(io)io.disconnect();const m=$('more');if(!m)return;if(!('IntersectionObserver' in window)){shown=1e9;more();return}
  io=new IntersectionObserver(en=>{if(en[0].isIntersecting){io.disconnect();more()}},{rootMargin:'900px'});io.observe(m)}
 function more(){const m=$('more');if(!m)return;const f=curL.slice(shown,shown+PAGE);m.insertAdjacentHTML('beforebegin',f.map((x,i)=>cardH(x,shown+i)).join(''));shown+=f.length;if(shown>=curL.length)m.remove();else watchMore()}
+const RM=matchMedia('(prefers-reduced-motion:reduce)');
+function vt(fn){if(!document.startViewTransition||RM.matches){fn();return}
+ const d=document.documentElement;d.classList.add('vtn');const t=document.startViewTransition(fn);t.finished.finally(()=>d.classList.remove('vtn'))}
 function render(){
  KM=null;const V=vd(),q=$('q').value.toLowerCase();genSel(V);
  const gOk=x=>!fg||(x.g||[]).includes(fg),cT=k=>V.filter(x=>inCat(x,k)&&inSt(x,fst)&&gOk(x)).length,cS=k=>V.filter(x=>inCat(x,cat)&&inSt(x,k)&&gOk(x)).length;
- $('tabs').hidden=VM;
+ $('tabs').hidden=VM;const sl0=[$('tabs').scrollLeft,$('stabs').scrollLeft];
  $('tabs').innerHTML=['ALL',...ck()].map(k=>`<button class="tile${cat===k?' on':''}" data-k="${k}" style="--tc:${CB[k]||'var(--ac)'}">${ICO[k]||''} ${NM[k]}<small>${cT(k)}</small></button>`).join('');
- $('stabs').innerHTML=SF.map(k=>{const n=cS(k);return(k==='spoil'&&!n&&fst!==k)?'':`<button class="tile sm${fst===k?' on':''}" data-f="${k}">${SN[k]}<small>${n}</small></button>`}).join('');
+ $('stabs').innerHTML=SF.map(k=>{const n=cS(k);return(['spoil','mc','kp'].includes(k)&&!n&&fst!==k)?'':`<button class="tile sm${fst===k?' on':''}" data-f="${k}">${SN[k]}<small>${n}</small></button>`}).join('');
+;$('tabs').scrollLeft=sl0[0];$('stabs').scrollLeft=sl0[1];
  const sf=srt($('so').value),gr=x=>({done:1,bl:2,save:3})[x.s]||0,L=V.filter(x=>inCat(x,cat)&&inSt(x,fst)&&gOk(x)&&x.t.toLowerCase().includes(q)).sort((a,b)=>gr(a)-gr(b)||sf(a,b));
  $('cnt').textContent=NM[cat]+(fst!=='ALL'?' · '+SN[fst]:'')+(fg?' · #'+fg:'')+': '+L.length+' judul';renderNom();sub();
  const old={};document.querySelectorAll('#list .it').forEach(e=>old[e.dataset.id]=e.getBoundingClientRect().top);
  const ls=cat+fst+fg+q+$('so').value;if(ls!==lsig)shown=PAGE;$('list').className=ls!==lsig?'anim':'';lsig=ls;
  $('list').innerHTML=L.length?L.slice(0,shown).map(cardH).join('')+(L.length>shown?'<div id="more" class="mr">Memuat…</div>':''):'<p class="m">Belum ada judul. Tekan + Tambah.</p>';bump=null;armed=null;cmClose();
  curL=L;renderCont();watchMore();
- document.querySelectorAll('#list .it').forEach(e=>{const o=old[e.dataset.id];if(o==null||e.classList.contains('bump'))return;e.style.animation='none';const d=o-e.getBoundingClientRect().top;if(Math.abs(d)>=2)e.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:480,easing:'cubic-bezier(.34,1.4,.64,1)'})});
+ document.querySelectorAll('#list .it').forEach(e=>{const o=old[e.dataset.id];if(o==null||e.classList.contains('bump')||document.documentElement.classList.contains('vtn'))return;e.style.animation='none';const d=o-e.getBoundingClientRect().top;if(Math.abs(d)>=2)e.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:480,easing:'cubic-bezier(.34,1.4,.64,1)'})});
 }
 function openM(id){eid=id;photo=null;fcOpts();const x=data.find(d=>d.id===id)||{c:VM?'X':cat==='ALL'?'K':cat,s:ST[fst]?fst:'on',g:[],h:[],sid:'',t:'',ch:'',r:0,n:'',l:'',p:''};
- $('f_t').value=x.t;$('f_c').value=x.c;$('f_ch').value=x.ch;$('f_r').value=x.r||'';fhr=x.hr||0;hrR();$('f_pw').checked=!!x.pw;$('f_n').value=x.n;{const b=born(x);$('h_d').textContent=b?'Dibuat '+new Date(b).toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):id?'':'Waktu dicatat saat disimpan'}$('f_w').value=x.w||'';$('f_l').value=x.l;$('f_p').value='';photo=x.p;$('f_s').value=x.s||'on';mg=(x.g||[]).slice();unl=false;gcR();linkUI(x);snOpen(x);
+ $('f_t').value=x.t;$('f_c').value=x.c;$('f_cw').value=x.col||'';colShow();$('f_ch').value=x.ch;$('f_r').value=x.r||'';fhr=x.hr||0;hrR();$('f_pw').checked=!!x.pw;$('f_mc').checked=!!x.mc;$('f_kp').checked=!!x.kp;$('f_n').value=x.n;{const b=born(x);$('h_d').textContent=b?'Dibuat '+new Date(b).toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):id?'':'Waktu dicatat saat disimpan'}$('f_w').value=x.w||'';$('f_l').value=x.l;$('f_p').value='';photo=x.p;cpv=x.cp?{...x.cp}:null;$('f_ce').style.display=x.p?'':'none';$('f_s').value=x.s||'on';mg=(x.g||[]).slice();unl=false;gcR();linkUI(x);snOpen(x);
  $('dl').style.display=id?'':'none';$('md').classList.add('on');wInit($('sn_p'))}
 let fhr=0;function hrR(){$('f_hr').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" class="hh${i<=fhr?' on':''}" data-h="${i}">${i<=fhr?'❤':'🤍'}</button>`).join('')}
 $('f_hr').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;const n=+b.dataset.h;fhr=fhr===n?0:n;if(fhr)$('f_r').value=fhr*20;hrR()};
+function colShow(){$('cw_w').hidden=!['K','X'].includes($('f_c').value)}$('f_c').addEventListener('change',colShow);
 function fcOpts(){$('f_s').innerHTML=Object.entries(ST).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');$('f_c').innerHTML=Object.entries(CATS).filter(([k])=>UL||k!=='X').map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}fcOpts();
-$('f_p').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const s=Math.min(1,1080/im.width),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const du=c.toDataURL('image/jpeg',.85);photo=du;URL.revokeObjectURL(u);if(ghOn())toast('Mengunggah foto ke GitHub…');upl(du).then(r=>{if(r===du)return;if(photo===du)photo=r;const it=data.find(z=>z.p===du);if(it){it.p=r;save();render()}if(ghOn())toast('Foto tersimpan di GitHub')})};im.src=u};
+$('f_p').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const s=Math.min(1,1080/im.width),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const du=c.toDataURL('image/jpeg',.85);photo=du;cpv=null;$('f_ce').style.display='';ceOpen(du,null,c=>cpv=c);URL.revokeObjectURL(u);if(ghOn())toast('Mengunggah foto ke GitHub…');upl(du).then(r=>{if(r===du)return;if(photo===du)photo=r;const it=data.find(z=>z.p===du);if(it){it.p=r;shPush(it);save();render()}if(ghOn())toast('Foto tersimpan di GitHub')})};im.src=u};
 $('sv').onclick=()=>{const t=$('f_t').value.trim();if(!t){alert('Judul wajib diisi.');return}
  const pv0=data.find(d=>d.id===eid),gi=$('f_gi').value.trim();if(gi)gAdd(gi);
- const o={id:eid||'n'+Date.now(),c:$('f_c').value,s:$('f_s').value,g:mg.slice(),h:pv0?pv0.h:[],u:pv0?pv0.u:undefined,sid:(pv0&&pv0.sid)||'',t,ch:$('f_ch').value.replace(/\D/g,''),r:Math.min(100,Math.max(0,Math.round(+$('f_r').value||0))),n:$('f_n').value.trim(),w:$('f_w').value.trim(),l:$('f_l').value.trim(),p:photo||'',sn:snC(),d:(data.find(d=>d.id===eid)||{}).d||(eid?undefined:Date.now())};
- o.hr=fhr;o.pw=$('f_pw').checked;o.rt=(pv0&&pv0.r===o.r&&pv0.rt)?pv0.rt:(o.r?Date.now():0);
+ const o={id:eid||'n'+Date.now(),c:$('f_c').value,s:$('f_s').value,g:mg.slice(),h:pv0?pv0.h:[],u:pv0?pv0.u:undefined,sid:(pv0&&pv0.sid)||'',t,ch:$('f_ch').value.replace(/\D/g,''),r:Math.min(100,Math.max(0,Math.round(+$('f_r').value||0))),n:$('f_n').value.trim(),w:$('f_w').value.trim(),l:$('f_l').value.trim(),p:photo||'',col:['K','X'].includes($('f_c').value)?$('f_cw').value:'',cp:cpv||undefined,sn:snC(),d:(data.find(d=>d.id===eid)||{}).d||(eid?undefined:Date.now())};
+ o.hr=fhr;o.pw=$('f_pw').checked;o.mc=$('f_mc').checked;o.kp=$('f_kp').checked;o.rt=(pv0&&pv0.r===o.r&&pv0.rt)?pv0.rt:(o.r?Date.now():0);
  const i=data.findIndex(d=>d.id===eid),pv=data[i];if(o.s==='save'&&(+o.ch||0)>0&&!(pv&&+pv.ch>0)){o.s='on';toast('Sudah mulai, dipindah ke Masih')}
  const oc=pv?(+pv.ch||0):0,nc=+o.ch||0;if(pv&&oc!==nc)logP(o,oc,nc);else if(!pv&&nc)o.u=Date.now();
  i>=0?data[i]=o:data.unshift(o);
- lkApply(o);
+ lkApply(o);shFill(o);shPush(o);
  
  save();$('md').classList.remove('on');render()};
 $('dl').onclick=()=>{if(confirm('Hapus judul ini?')){data=data.filter(d=>d.id!==eid);save();$('md').classList.remove('on');render()}};
@@ -803,7 +933,7 @@ $('add').onclick=()=>{if(VM){openM(null);return}
 $('bp').onclick=e=>{const b=e.target.closest('[data-pick]');if(b){$('bp').classList.remove('on');openM(null);$('f_c').value=b.dataset.pick;$('f_c').dispatchEvent(new Event('change'));return}
  if(e.target===$('bp')||e.target.id==='bpx')$('bp').classList.remove('on')};
 
-$('tabs').onclick=e=>{const b=e.target.closest('[data-k]');if(b){cat=b.dataset.k;render()}};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-k]');if(b)vt(()=>{cat=b.dataset.k;render()})};
 function stp(id,dv){const x=data.find(z=>z.id===id);if(!x)return;const o=+x.ch||0,n=Math.max(0,o+dv);if(n===o)return;x.ch=n?String(n):'';logP(x,o,n);let mv=false;
  if(dv>0&&x.s==='save'){x.s='on';mv=true;toast('Sudah mulai, dipindah ke Masih')}
  save();if(mv){bump=x.id;render();return}renderCont();
@@ -827,15 +957,21 @@ $('list').onclick=e=>{if(e.target.closest('.rz')||Date.now()-rzT<400||Date.now()
  const c=e.target.closest('.it');if(!c)return;const id=c.dataset.id;
  if(document.body.classList.contains('ed')){if(S.cw>1&&e.target.closest('.ph')){pid=id;$('fq').value='';$('fq').click()}else openM(id);return}
  const r=c.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width;if(fx<1/3||fx>2/3){zone(c,id,fx>.5?'r':'l');return}cmClose();
- if(armed===id){const x=data.find(z=>z.id===id);disarm();if(x){window.open(url(x),'_blank','noopener')}return}
- disarm();armed=id;c.classList.add('arm');at=setTimeout(disarm,5000)};
+ disarm();clearTimeout(dtT);
+ if(dtId===id){dtId=null;const x=data.find(z=>z.id===id);if(x){if(/^https?:\/\//.test(x.l))window.open(x.l,'_blank','noopener');else{toast('Link belum diisi');openM(id)}}return}
+ dtId=id;dtT=setTimeout(()=>{dtId=null;openWhy(id)},250)};
+let dtId=null,dtT;
 document.addEventListener('click',e=>{if(!e.target.closest('.it')){disarm();cmClose()}});
 $('eb').onclick=()=>{const on=document.body.classList.toggle('ed');disarm();$('eb').classList.toggle('on',on);$('eb').textContent=on?'✓ Selesai':'✎ Edit';toast(on?'Tap foto untuk ganti foto, tap teks untuk ubah teks':'Mode edit ditutup')};
 $('ex').onclick=()=>{if(!bkGuard())return;$('bk').value=bkJson();$('bk').select();try{navigator.clipboard.writeText($('bk').value)}catch(e){}bkMark();toast('Teks backup disalin')};
 $('im').onclick=()=>{if(!bkGuard())return;importJ($('bk').value)};
-$('so').onchange=render;
+$('so').onchange=()=>vt(render);
 ['f_ch','f_r'].forEach(id=>$(id).oninput=e=>{const t=e.target,raw=t.value,v=raw.replace(/\D/g,'');t.value=id==='f_r'&&+v>100?'100':v;$('h_'+id.slice(2)).textContent=raw!==v?'Hanya boleh angka.':(id==='f_r'&&+v>100?'Maksimal 100.':'')});
-document.querySelectorAll('.pgb').forEach(b=>b.onclick=()=>{const k=b.dataset.pg;document.querySelectorAll('.pgb').forEach(x=>x.classList.toggle('on',x===b));$('p0').hidden=k!=='0';$('p1').hidden=k!=='1';$('p2').hidden=k!=='2';const e=$('p'+k);e.classList.remove('slide');void e.offsetWidth;e.classList.add('slide');if(k==='1')renderChamp();if(k==='2')renderStats()});
+const pgI=()=>{const b=document.querySelector('.pgb.on'),n=document.querySelector('.pgn');if(b&&n){n.style.setProperty('--px',b.offsetLeft+'px');n.style.setProperty('--pw',b.offsetWidth+'px')}};
+document.querySelectorAll('.pgb').forEach(b=>b.onclick=()=>{const k=b.dataset.k||b.dataset.pg;if(b.classList.contains('on'))return;document.querySelectorAll('.pgb').forEach(x=>x.classList.toggle('on',x===b));pgI();
+ const go=()=>{['0','1','2','3'].forEach(i=>$('p'+i).hidden=k!==i);const e=$('p'+k);if(!document.startViewTransition||RM.matches){e.classList.remove('slide');void e.offsetWidth;e.classList.add('slide')}scrollTo(0,0);if(k==='1')renderChamp();if(k==='2')renderStats();if(k==='3')renderRank();if(k==='0')render()};
+ vt(go)});
+addEventListener('load',pgI);addEventListener('resize',pgI);document.fonts&&document.fonts.ready.then(pgI);pgI();
 $('p1').onclick=e=>{const c=e.target.closest('.pc:not(.empty)');if(c){c.classList.add('dance');setTimeout(()=>c.classList.remove('dance'),1400);openWhy(c.dataset.id)}};
 
 let pks=0;
@@ -846,7 +982,7 @@ $('pk').onclick=e=>{const b=e.target.closest('.pi');if(b){const id=b.dataset.id;
  if(e.target.id==='pkc'){pod[pks]=null;sp();renderNom()}
  if(e.target===$('pk')||e.target.id==='pkx'||e.target.id==='pkc')$('pk').classList.remove('on')};
 
-$('fq').onchange=e=>{const f=e.target.files[0],x=data.find(d=>d.id===pid);if(!f||!x)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=async()=>{const k=Math.min(1,1080/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);toast('Mengunggah foto…');x.p=await upl(c.toDataURL('image/jpeg',.85));URL.revokeObjectURL(u);save();bump=x.id;render();toast('Foto diganti')};im.onerror=()=>{URL.revokeObjectURL(u);toast('Foto tidak bisa dibaca')};im.src=u};
+$('fq').onchange=e=>{const f=e.target.files[0],x=data.find(d=>d.id===pid);if(!f||!x)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=async()=>{const k=Math.min(1,1080/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);toast(ghOn()?'Mengunggah foto ke GitHub…':'Mengunggah foto…');const du=c.toDataURL('image/jpeg',.85);x.p=await upl(du);delete x.cp;URL.revokeObjectURL(u);shPush(x);save();bump=x.id;render();toast(ghOn()&&!x.p.startsWith('data:')?'Foto tersimpan di GitHub':'Foto diganti');ceOpen(du,null,cp=>{x.cp=cp;shPush(x);save();render()})};im.onerror=()=>{URL.revokeObjectURL(u);toast('Foto tidak bisa dibaca')};im.src=u};
 let ac,lastEdge=0;
 addEventListener('pointerdown',()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.state==='suspended'&&ac.resume()}catch(e){}},{passive:true});
 function tick(){try{if(!ac||!S.snd)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.setValueAtTime(260,t);o.frequency.exponentialRampToValueAtTime(120,t+.06);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.07);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.08)}catch(e){}}
@@ -854,12 +990,12 @@ function edge(sh,dy){const n=Date.now();if(n-lastEdge<450)return;lastEdge=n;try{
 function guard(ov,sh,dy,e){if(!dy)return;const top=sh.scrollTop<=0,bot=sh.scrollTop+sh.clientHeight>=sh.scrollHeight-1;if((dy>0&&top)||(dy<0&&bot)){e.cancelable&&e.preventDefault();edge(sh,dy)}}
 document.querySelectorAll('.md').forEach(ov=>{const sh=ov.querySelector('.sh');let ly=0;
  ov.addEventListener('touchstart',e=>{ly=e.touches[0].clientY},{passive:true});
- ov.addEventListener('touchmove',e=>{if(!ov.classList.contains('on'))return;const y=e.touches[0].clientY,dy=y-ly;ly=y;if(!sh.contains(e.target)){e.preventDefault();return}if(e.target.closest('.wh')||ov.dq)return;guard(ov,sh,dy,e)},{passive:false});
+ ov.addEventListener('touchmove',e=>{if(!ov.classList.contains('on'))return;const y=e.touches[0].clientY,dy=y-ly;ly=y;if(!sh.contains(e.target)){e.preventDefault();return}if(e.target.closest('.wh,.cev')||ov.dq)return;guard(ov,sh,dy,e)},{passive:false});
  ov.addEventListener('wheel',e=>{if(!ov.classList.contains('on'))return;if(!sh.contains(e.target)){e.preventDefault();return}if(e.target.closest('.wh'))return;guard(ov,sh,-e.deltaY,e)},{passive:false})});
 
 var NB=null;
-const hn=x=>{let h=0;for(const c of x.id+x.t)h=(h*31+c.charCodeAt(0))>>>0;return h%360};
-let S={size:2,snd:true,mode:'k',cw:0,rh:0,shape:'r',bkd:7};try{Object.assign(S,JSON.parse(localStorage.getItem('komik-ui')))}catch(e){}
+const hn=x=>{let h=0;for(const c of x.id+x.t)h=(h*31+c.charCodeAt(0))>>>0;return h%360};const hz=x=>x.mc?352:hn(x);
+let S={size:2,snd:true,mode:'k',cw:0,rh:0,shape:'r',bkd:7,rki:{mc:false,kp:true}};try{Object.assign(S,JSON.parse(localStorage.getItem('komik-ui')))}catch(e){}S.rki={mc:false,kp:true,...(S.rki||{})};
 if(!S.cw){const m={1:[2,3],2:[3,4],3:[6,4]}[S.size]||[3,4];S.cw=m[0];S.rh=m[1]}
 function su(){try{localStorage.setItem('komik-ui',JSON.stringify(S))}catch(e){}}
 function aud(){if(!S.snd)return null;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.state==='suspended'&&ac.resume();return ac}catch(e){return null}}
@@ -927,7 +1063,8 @@ $('spb').onclick=spClose;
 $('sl').onclick=e=>{if(e.target.id==='sall'){spApply($('sq').value.trim());return}const b=e.target.closest('.sr1');if(!b)return;const x=data.find(d=>d.id===b.dataset.id);if(x)spApply(x.t)};
 $('sl').addEventListener('touchmove',()=>{if(document.activeElement===$('sq'))$('sq').blur()},{passive:true});
 applyUI();
-{const c=ghCfg();if($('gho')){$('gho').value=c.o||'';$('ghr').value=c.r||'';$('ght').value=c.t||'';$('ghb').onclick=()=>{const o=$('gho').value.trim(),r=$('ghr').value.trim(),t=$('ght').value.trim();if(!o||!r||!t){toast('Isi username, nama repo, dan token GitHub dulu');return}try{localStorage.setItem('komik-gh',JSON.stringify({o,r,t}))}catch(e){}ghSha=null;cloudInit(true)};$('ghx').onclick=()=>{try{localStorage.removeItem('komik-gh')}catch(e){};ghSha=null;$('ght').value='';ghMsg('Koneksi GitHub diputus.');toast('Koneksi GitHub diputus')}}}
+{const c=ghCfg();if($('gho')){$('gho').value=c.o||'erwinardilan-art';$('ghr').value=c.r||'komikku-data';$('ght').value=c.t||'';$('ghb').onclick=()=>{const o=$('gho').value.trim(),r=$('ghr').value.trim(),t=$('ght').value.trim();if(!o||!r||!t){toast('Isi username, nama repo, dan token GitHub dulu');return}try{localStorage.setItem('komik-gh',JSON.stringify({o,r,t}))}catch(e){}ghSha=null;cloudInit(true)};$('ghx').onclick=()=>{try{localStorage.removeItem('komik-gh')}catch(e){};ghSha=null;$('ght').value='';ghMsg('Koneksi GitHub diputus.');toast('Koneksi GitHub diputus')}}}
+{if($('aik')){$('aik').value=aiKey();aiMsg(aiKey()?'Key AI tersimpan (Gemini aktif)':'Belum ada key. Ambil gratis di aistudio.google.com/apikey');$('aisv').onclick=async()=>{const k=$('aik').value.trim();if(!k){toast('Tempel Gemini API Key dulu');return}try{localStorage.setItem('komik-ai',k)}catch(e){}aiMsg('Mengetes koneksi Gemini…');$('aisv').disabled=true;try{await aiCall('Balas kata OK saja.',false);aiMsg('AI aktif · Gemini siap dipakai ✓');toast('Gemini AI aktif!')}catch(e){aiMsg('Gagal: '+(e.message||e));toast(e.message||'Tes AI gagal')}finally{$('aisv').disabled=false}};$('aicl').onclick=()=>{try{localStorage.removeItem('komik-ai')}catch(e){};$('aik').value='';aiMsg('Key AI dihapus.');toast('Key AI dihapus')}}}
 load();render();cloudInit();bkChk();if(innerWidth>=800)$('nd').open=true;
 
 /* brankas 18+ */
@@ -967,12 +1104,15 @@ addEventListener('pointerdown',idle,{passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)vLock()});
 vSync();
 
+/* spring "toing" saat dilepas */
+const spring=c=>{const d=c.querySelector('.cd');d&&d.animate&&d.animate([{transform:'scale(.92)'},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.3,2.2,.5,1)'})};
 /* tahan lama kartu = buka pengaturan */
 let lpT=0;{let tm,sx,sy,cd;const off=()=>{clearTimeout(tm);cd&&cd.classList.remove('lpg');cd=null};
  $('list').addEventListener('pointerdown',e=>{const c=e.target.closest('.it');if(!c||e.target.closest('.rz,.inf')||(e.pointerType==='mouse'&&e.button))return;
   off();sx=e.clientX;sy=e.clientY;cd=c;c.classList.add('lpg');const id=c.dataset.id;
-  tm=setTimeout(()=>{lpT=Date.now();off();try{navigator.vibrate&&navigator.vibrate(18)}catch(_){}disarm();cmClose();openM(id)},520)},{passive:true});
+  tm=setTimeout(()=>{lpT=Date.now();off();try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}disarm();cmClose();openM(id)},450)},{passive:true});
  $('list').addEventListener('pointermove',e=>{if(cd&&Math.hypot(e.clientX-sx,e.clientY-sy)>10)off()},{passive:true});
+ $('list').addEventListener('pointerup',()=>{cd&&spring(cd)});
  ['pointerup','pointercancel'].forEach(t=>$('list').addEventListener(t,off));
  $('list').addEventListener('contextmenu',e=>{if(e.target.closest('.it'))e.preventDefault()})}
 /* geser cepat ke bawah = tutup sheet */
@@ -980,7 +1120,7 @@ document.querySelectorAll('.md').forEach(ov=>{const sh=ov.querySelector('.sh');i
  let y0=0,dy=0,v=0,py=0,pt=0,on=false,raf=0;const bgA=.53;
  const apply=()=>{raf=0;sh.style.transform='translateY('+dy+'px)';ov.style.background='rgba(0,0,0,'+(bgA*Math.max(0,1-dy/sh.offsetHeight)).toFixed(3)+')'},
  reset=()=>{sh.style.transition=sh.style.transform=ov.style.background=ov.style.transition='';ov.dq=false};
- ov.addEventListener('touchstart',e=>{ov.dq=on=false;if(!ov.classList.contains('on')||e.touches.length!==1||!sh.contains(e.target)||e.target.closest('.wh,input,textarea,select'))return;
+ ov.addEventListener('touchstart',e=>{ov.dq=on=false;if(!ov.classList.contains('on')||e.touches.length!==1||!sh.contains(e.target)||e.target.closest('.wh,.cev,input,textarea,select'))return;
   if(sh.scrollTop>0&&e.touches[0].clientY-sh.getBoundingClientRect().top>34)return;
   ov.dq=true;y0=py=e.touches[0].clientY;pt=Date.now();dy=v=0;sh.style.transition='none'},{passive:true});
  ov.addEventListener('touchmove',e=>{if(!ov.dq)return;const y=e.touches[0].clientY,n=Date.now();
@@ -1004,5 +1144,107 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.dock'))c()},{
 (()=>{let cur,pend=0;const chk=async()=>{try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(cur==null){cur=j.version;return}
  if(j.version!==cur){if(document.querySelector('.md.on'))return;if(!pend){pend=1;toast('Versi baru '+j.version+', memuat ulang…');setTimeout(()=>location.reload(),1500)}}}catch(e){}};
 chk();setInterval(chk,6e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();
-$('upb').onclick=async()=>{if(!cloud){toast('Butuh server VPS (sync belum aktif)');return}try{const r=await api('/api/update',{method:'POST'}),j=await r.json();toast(j.msg||'Selesai')}catch(e){toast('Update gagal')}};
+$('upb').onclick=async()=>{if(cloud){try{const r=await api('/api/update',{method:'POST'}),j=await r.json();toast(j.msg||'Selesai')}catch(e){toast('Update gagal')}return}try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}),j=await r.json();toast('Versi web sekarang: v'+(j.version||'2.3.1')+' · memuat ulang…');setTimeout(()=>location.reload(),900)}catch(e){toast('Gagal cek versi')}};
+/* ===== v2.1: editor cover ===== */
+let ceC=null,ceP={x:50,y:50,z:1};
+const ceA=()=>{const i=$('cei');i.style.objectPosition=ceP.x+'% '+ceP.y+'%';i.style.transform='scale('+ceP.z+')'};
+function ceOpen(src,cp,cb){ceC=cb;ceP=cp?{...cp}:{x:50,y:50,z:1};const ph=document.querySelector('#list .ph');
+ $('cev').style.aspectRatio=ph&&ph.clientHeight?ph.clientWidth+'/'+ph.clientHeight:'3/4';$('cei').src=src;$('cez').value=ceP.z*100;ceA();$('ce').classList.add('on')}
+$('cez').oninput=e=>{ceP.z=+e.target.value/100;ceA()};
+{let d=null;const v=$('cev');
+ v.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY,p:{...ceP}};v.setPointerCapture(e.pointerId)});
+ v.addEventListener('pointermove',e=>{if(!d)return;const i=$('cei'),w=v.clientWidth,h=v.clientHeight,nw=i.naturalWidth||w,nh=i.naturalHeight||h,s=Math.max(w/nw,h/nh),
+  f=(dd,o,p)=>o>2?Math.min(100,Math.max(0,p-dd/(o*ceP.z)*100)):p;
+  ceP.x=f(e.clientX-d.x,nw*s-w,d.p.x);ceP.y=f(e.clientY-d.y,nh*s-h,d.p.y);ceA()});
+ ['pointerup','pointercancel'].forEach(t=>v.addEventListener(t,()=>d=null))}
+$('cer').onclick=()=>{ceP={x:50,y:50,z:1};$('cez').value=100;ceA()};
+$('ce').onclick=e=>{if(e.target!==$('ce')&&e.target.id!=='cok')return;
+ if(e.target.id==='cok'&&ceC)ceC({x:Math.round(ceP.x),y:Math.round(ceP.y),z:+ceP.z.toFixed(2)});$('ce').classList.remove('on');ceC=null};
+$('f_ce').onclick=()=>photo&&ceOpen(photo,cpv,c=>cpv=c);
+
+/* ===== v2.1: ranking (geser = urut judul ber-rating sama, tap angka = ubah rating) ===== */
+let rkT,rkC='K',rkG='',rkW='',rkF='';
+function rkOf(x){
+ if(!rkIn(x)){const f=x.mc&&!S.rki.mc?'mc':'kp',L=vd().filter(z=>z.c===x.c&&z.r>0&&z[f]).sort(srt('top')),i=L.indexOf(x);return i<0?null:{n:i+1,t:L.length,w:0,ex:f}}
+ const L=vd().filter(z=>z.c===x.c&&z.r>0&&rkIn(z)).sort(srt('top')),i=L.indexOf(x);if(i<0)return null;const W=x.col?L.filter(z=>z.col===x.col):null;return{n:i+1,t:L.length,w:W?W.indexOf(x)+1:0}}
+function renderRank(){
+ const cs=VM?['X']:ck();if(!cs.includes(rkC))rkC=cs[0];
+ const all=vd().filter(x=>x.c===rkC&&x.r>0).sort(srt('top')),hc=rkC==='K'||rkC==='X';if(!hc)rkW='';
+ const pool=rkF?all.filter(x=>x[rkF]):all.filter(rkIn);
+ const gm={};pool.forEach(x=>(x.g||[]).forEach(t=>gm[t]=(gm[t]||0)+1));if(rkG&&!gm[rkG])rkG='';
+ const gk=Object.keys(gm).sort((a,b)=>gm[b]-gm[a]||a.localeCompare(b)),gs={},cn=w=>pool.filter(x=>x.col===w).length,
+ L=pool.filter(x=>(!rkG||(x.g||[]).includes(rkG))&&(!rkW||x.col===rkW));
+ L.forEach(x=>gs[x.r]=(gs[x.r]||0)+1);
+ if(!$('rkh'))$('p3').innerHTML='<div id="rkh"></div><div id="rkl"></div>';
+ const hs=$('rkg')?$('rkg').scrollLeft:0,ts=$('rkt')?$('rkt').scrollLeft:0,old={};
+ document.querySelectorAll('#rk .rk').forEach(e=>old[e.dataset.id]=e.getBoundingClientRect().top);
+ const fp=(k,ic,lb)=>`<span class="rkp ${k}${rkF===k?' on':''}"><button class="rkfa" data-rf="${k}">${ic} ${lb}<small>${all.filter(x=>x[k]).length}</small></button><button class="rkin ${S.rki[k]?'in':'ex'}" data-ri="${k}" aria-label="Atur sirkel ${lb}" title="${S.rki[k]?'Ikut masuk ranking utama (ketuk untuk pojokkan)':'Dipojokin dari ranking utama (ketuk untuk masukkan)'}">${S.rki[k]?'✓':'🚫'}</button></span>`;
+ const exL=[!S.rki.mc?'MC bangsat':'',!S.rki.kp?'Kena kapak':''].filter(Boolean);
+ $('rkh').innerHTML=`<div id="rkt">${cs.map(k=>`<button class="tile${rkC===k?' on':''}" data-rc="${k}" style="--tc:${CB[k]||'var(--ac)'}">${ICO[k]||'🔞'} ${NM[k]}<small>${vd().filter(x=>x.c===k&&x.r>0&&rkIn(x)).length}</small></button>`).join('')}</div>`
+ +(hc?`<div class="rkw"><div class="seg">${[['','Semua'],['c','🎨 Berwarna'],['b','◼ B&amp;W']].map(([v,l])=>`<button data-rw="${v}"${rkW===v?' class="on"':''}>${l}${v?' '+cn(v):''}</button>`).join('')}</div></div>`:'')
+ +`<div class="rkf">${fp('mc','😡','MC bangsat')}${fp('kp','🪓','Kena kapak')}</div>`
+ +(gk.length?`<div class="rkg" id="rkg"><button class="tile sm${rkG?'':' on'}" data-rg="">Semua genre</button>`+gk.map(t=>`<button class="tile sm${rkG===t?' on':''}" data-rg="${esc(t)}">${esc(t)}<small>${gm[t]}</small></button>`).join('')+'</div>':'')
+ +`<div class="rkn"><span><b>${L.length}</b> judul${rkG?' · #'+esc(rkG):''}${rkW?' · '+(rkW==='c'?'berwarna':'hitam putih'):''}${rkF?' · '+(rkF==='mc'?'😡 Ranah MC bangsat':'🪓 Ranah Kena kapak')+(S.rki[rkF]?' (ikut sirkel)':' (dipojokin)'):(exL.length?' · 🚫 '+exL.join(', ')+' dipojokin':'')}</span><span>${L.length?'rata-rata ★ '+Math.round(L.reduce((a,x)=>a+x.r,0)/L.length):''}</span></div>`+(rkC==='K'&&!gk.length?'<p class="m">Belum ada genre. Isi lewat Edit, atau Pengaturan → Tebak genre otomatis.</p>':'');
+ if($('rkg'))$('rkg').scrollLeft=hs;$('rkt').scrollLeft=ts;
+ let last=-1,k=0;
+ $('rkl').innerHTML=L.length?'<p class="m">Tap judul untuk detail · seret ⠿ untuk mengurutkan rating kembar · tap angka untuk ubah rating.</p><div id="rk">'+L.map((x,i)=>{k=x.r===last?k+1:1;last=x.r;const tie=gs[x.r]>1,
+  mt=[...(x.g||[]).slice(0,2),x.mc?'😡 MC bangsat':'',x.kp?'🪓 Kena kapak':'',x.col==='c'?'🎨':x.col==='b'?'◼ B&W':'',x.ch?UN(x)+' '+x.ch:'',tie?'#'+k+' dari '+gs[x.r]+' ★'+x.r:''].filter(Boolean).map(esc).join(' · ');
+  return`<div class="rk${i<3?' r'+(i+1):''}${x.mc?' mc':''}" data-id="${x.id}" data-r="${x.r}" style="--h:${hz(x)};--r:${x.r}"><span class="rn">${i+1}</span><span class="rth"${x.p?` style="background-image:url('${x.p}')"`:''}>${x.p?'':esc(x.t.trim().charAt(0).toUpperCase())}</span><span class="rt">${esc(x.t)}<small>${mt}</small></span><span class="rs"><button class="b" data-d="-1">−</button><b data-v>${x.r}</b><button class="b" data-d="1">＋</button></span>${tie?'<span class="rh" data-h>⠿</span>':''}</div>`}).join('')+'</div>':'<p class="m">Belum ada judul ber-rating di sini. Isi rating lewat Edit.</p>';
+ if(!document.documentElement.classList.contains('vtn'))document.querySelectorAll('#rk .rk').forEach(e=>{const o=old[e.dataset.id];if(o==null)return;const d=o-e.getBoundingClientRect().top;if(Math.abs(d)>=2)e.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:380,easing:'cubic-bezier(.34,1.4,.64,1)'})})}
+function rate(id,v){const x=data.find(d=>d.id===id);if(!x)return;v=Math.min(100,Math.max(1,Math.round(+v)||x.r));if(v===x.r)return;x.r=v;x.rt=Date.now();shPush(x);save();
+ const b=document.querySelector('#rk .rk[data-id="'+CSS.escape(id)+'"] [data-v]');if(b)b.textContent=v;
+ clearTimeout(rkT);rkT=setTimeout(()=>{renderRank();render()},900)}
+$('p3').onclick=e=>{const rc=e.target.closest('[data-rc]'),rg=e.target.closest('[data-rg]'),rw=e.target.closest('[data-rw]'),rf=e.target.closest('[data-rf]'),ri=e.target.closest('[data-ri]');
+ if(ri){const k=ri.dataset.ri;S.rki[k]=!S.rki[k];su();vt(()=>{renderRank();render()});toast((k==='mc'?'😡 MC bangsat':'🪓 Kena kapak')+(S.rki[k]?' ikut masuk ranking utama':' dipojokin (keluar dari ranking utama)'));return}
+ if(rc||rg||rw||rf){vt(()=>{if(rc){rkC=rc.dataset.rc;rkG='';rkW='';rkF=''}if(rg)rkG=rg.dataset.rg;if(rw)rkW=rw.dataset.rw;if(rf)rkF=rkF===rf.dataset.rf?'':rf.dataset.rf;renderRank()});return}
+ const row=e.target.closest('.rk');if(!row)return;const id=row.dataset.id,x=data.find(d=>d.id===id);if(!x)return;
+ const b=e.target.closest('[data-d]');if(b){rate(id,x.r+ +b.dataset.d);return}
+ if(e.target.closest('[data-v]')){const v=prompt('Rating baru (1-100)',x.r);if(v!=null)rate(id,v);return}
+ if(!e.target.closest('[data-h]'))openWhy(id)};
+{let d=null;
+ $('p3').addEventListener('pointerdown',e=>{const h=e.target.closest('[data-h]');if(!h)return;const row=h.closest('.rk'),rows=[...document.querySelectorAll('#rk .rk')].filter(z=>z.dataset.r===row.dataset.r);
+  if(rows.length<2){toast('Tidak ada rating kembar');return}
+  d={row,rows,y:e.clientY,rc:rows.map(z=>z.getBoundingClientRect()),i:rows.indexOf(row),j:rows.indexOf(row)};row.classList.add('drg');h.setPointerCapture(e.pointerId);try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}});
+ $('p3').addEventListener('pointermove',e=>{if(!d)return;const dy=e.clientY-d.y;d.row.style.transform='translateY('+dy+'px)';
+  const mid=d.rc[d.i].top+d.rc[d.i].height/2+dy;let j=d.rc.findIndex(r=>mid>=r.top&&mid<r.bottom);if(j<0)j=mid<d.rc[0].top?0:d.rows.length-1;
+  if(j!==d.j){d.j=j;const hg=d.rc[d.i].height+8;d.rows.forEach((r,k)=>{if(r===d.row)return;r.style.transform=d.i<j&&k>d.i&&k<=j?'translateY('+-hg+'px)':d.i>j&&k<d.i&&k>=j?'translateY('+hg+'px)':''})}});
+ const end=()=>{if(!d)return;const{rows,i,j}=d;d=null;rows.forEach(r=>{r.style.transform='';r.classList.remove('drg')});if(i===j)return;
+  const ids=rows.map(r=>r.dataset.id);ids.splice(j,0,ids.splice(i,1)[0]);const b=Date.now()-1e7;
+  ids.forEach((id,k)=>{const x=data.find(z=>z.id===id);if(x){x.rt=b+k;shPush(x)}});save();renderRank();render();try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}};
+ ['pointerup','pointercancel'].forEach(t=>$('p3').addEventListener(t,end))}
+
+/* ===== v2.1: tautkan judul kembar + AI massal ===== */
+$('alk').onclick=()=>{const nz=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,''),m={};
+ data.filter(x=>UL||x.c!=='X').forEach(x=>{const k=nz(x.t);if(k)(m[k]=m[k]||[]).push(x)});
+ const G=Object.values(m).filter(g=>new Set(g.map(x=>x.c)).size>1&&new Set(g.map(x=>x.sid||x.id)).size>1);
+ if(!G.length){toast('Tidak ada judul kembar yang belum tertaut');return}
+ if(!confirm(G.length+' judul kembar ditemukan (mis. '+G[0][0].t+'). Tautkan, lalu samakan foto/deskripsi/genre/rating? Bisa dibatalkan lewat Pulihkan.'))return;
+ if(!snap())return;G.forEach(g=>g.slice(1).forEach(z=>link(g[0],z)));KM=null;data.forEach(shFill);save();render();toast(G.length+' judul ditautkan')};
+let aiRun=false,aiStop=false;
+$('aibulk').onclick=async()=>{const b=$('aibulk');
+ if(aiRun){aiStop=true;toast('Menghentikan proses AI…');return}
+ if(!aiKey()&&!cloud&&!window.claude){toast('Isi Gemini API Key dulu di atas lalu tekan Simpan & Tes AI');return}
+ const seen=new Set(),L=data.filter(x=>(UL||x.c!=='X')&&!x.w&&!seen.has(x.sid||x.id)&&seen.add(x.sid||x.id));
+ if(!L.length){toast('Semua judul sudah punya deskripsi');return}
+ if(!confirm('Isi deskripsi AI untuk '+L.length+' judul yang masih kosong? Proses diberi jeda otomatis agar aman dari limit gratis. Tekan tombol ini lagi kapan saja untuk berhenti.'))return;
+ aiRun=true;aiStop=false;let n=0;const slp=ms=>new Promise(r=>setTimeout(r,ms));
+ try{for(let i=0;i<L.length;i++){if(aiStop)break;const x=L[i];b.textContent='⏹ Stop AI ('+n+'/'+L.length+')';
+  let j=null;for(let tr=0;tr<2;tr++){try{j=await aiFill(x);break}catch(e){if(e&&e.rate&&tr===0){toast('Kena limit sementara, jeda 20 dtk…');await slp(20000);if(aiStop)break;continue}toast('AI berhenti: '+(e&&e.message?e.message:'gagal'));aiStop=true;break}}
+  if(aiStop&&!j)break;
+  if(j&&j.w){x.w=String(j.w).trim();if(!x.n&&j.n)x.n=String(j.n).trim();if(Array.isArray(j.g)&&!(x.g||[]).length)x.g=j.g.map(String).slice(0,3);if(Array.isArray(j.sn)&&!(x.sn||[]).length&&(CFG[x.c]||CFG.K).parts.length)x.sn=aiSn(j.sn);shPush(x);n++;if(n%3===0){save();render();toast('AI '+n+'/'+L.length)}}
+  if(!aiStop&&i<L.length-1&&aiKey())await slp(4200)}}
+ finally{aiRun=false;aiStop=false;b.textContent='✨ Isi deskripsi AI (yang kosong)';if(n>0){save();render()}toast(n+' deskripsi terisi')}};
+
+/* ===== v2.1: tombol Back Android = tutup lapisan teratas (modal → tab → brankas → baru keluar web) ===== */
+{let depth=0,ig=0;
+ const ovs=()=>[...document.querySelectorAll('.md.on,#sp.on')],pg=()=>[...document.querySelectorAll('.pgb')].findIndex(b=>b.classList.contains('on')),
+ cnt=()=>ovs().length+(pg()>0?1:0)+(VM?1:0),
+ sync=()=>{const n=cnt();while(depth<n){history.pushState({k:1},'');depth++}while(depth>n){ig++;history.back();depth--}},
+ mo=new MutationObserver(sync);
+ document.querySelectorAll('.md,#sp,.pgb').forEach(el=>mo.observe(el,{attributes:true,attributeFilter:['class']}));mo.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+ addEventListener('popstate',()=>{if(ig>0){ig--;return}depth=Math.max(0,depth-1);const o=ovs().pop();
+  if(o)(o.id==='sp'?$('spb'):o.id==='md'?$('cl'):o).click();
+  else if(pg()>0)document.querySelector('.pgb[data-pg="0"]').click();
+  else if(VM)$('vb').click()})}
+
 </script></body></html>
