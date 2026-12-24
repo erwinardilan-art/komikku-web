@@ -703,7 +703,7 @@ body::before{display:block;content:"";position:fixed;inset:-15% -15% auto -15%;h
 <div id="toast"></div>
 <div class="dock"><button class="fab eb2" id="eb">✎ Edit</button><button class="fab" id="add">+ Tambah</button><button class="fab" id="dk" aria-label="Menu">＋</button></div>
 <div id="sp"><div class="sph"><button class="b" id="spb" aria-label="Kembali">←</button><input id="sq" class="in" placeholder="Cari judul…" autocomplete="off" enterkeyhint="search"></div><div id="sl"></div></div>
-<div class="md" id="st"><div class="sh"><h2 style="margin:0 0 12px;font-size:18px">Pengaturan tampilan</h2><label class="m">Ukuran kartu</label><div class="seg" id="szs" style="margin-top:6px"><button data-z="1">Kecil</button><button data-z="2">Sedang</button><button data-z="3">Besar</button></div><p class="m" id="szh"></p><label class="m" style="display:block;margin-top:10px">Lebar: <b id="cwv"></b> kotak</label><input type="range" id="cwr" min="1" max="6"><label class="m" style="display:block">Tinggi: <b id="rhv"></b> kotak</label><input type="range" id="rhr" min="1" max="10"><label class="m" style="display:block;margin-top:8px">Bentuk</label><div class="seg" id="shs" style="margin-top:6px"><button data-s="r">Persegi</button><button data-s="c">Bulat</button></div><p class="m">Di mode Edit, tarik sudut hijau kartu mana pun untuk mengubah ukuran semua kartu sekaligus.</p><div class="row"><button class="b" id="sndb"></button></div><div class="row"><button class="b" id="vlt"></button><button class="b" id="vlp" style="display:none">Ganti PIN</button></div><label class="m" style="display:block;margin-top:10px">Berangkas tetap terbuka selama</label><div class="seg" id="vds" style="margin-top:6px"><button data-v="5">5 menit</button><button data-v="60">1 jam</button><button data-v="1440">1 hari</button><button data-v="10080">7 hari</button></div><div class="m" id="vdn" style="margin-top:6px"></div><label class="m" style="display:block;margin-top:10px">Pengingat backup</label><div class="seg" id="bks" style="margin-top:6px"><button data-b="0">Mati</button><button data-b="3">3 hari</button><button data-b="7">7 hari</button><button data-b="14">14 hari</button></div><div class="row"><button class="b" id="gbulk">Tebak genre & tag (AI)</button></div><div class="row"><button class="b" id="alk">Tautkan judul kembar</button></div><div class="row"><button class="b" id="dkb">Deteksi judul ganda</button><button class="b" id="ikb">Kotak impor</button><button class="b" id="tgk">Kelola tag</button></div><label class="m" style="display:block;margin-top:10px">AI Otomatis (Gemini API Key gratis)</label><input id="aik" class="in" type="password" placeholder="Tempel Gemini API Key (AIza…)" autocomplete="off" style="margin-top:4px"><div class="row"><button class="b p" id="aisv">Simpan &amp; Tes AI</button><button class="b" id="aicl">Hapus</button></div><p class="m" id="aist" style="margin-top:4px"></p><div class="row"><button class="b p" id="stx">Tutup</button></div></div></div>
+<div class="md" id="st"><div class="sh"><h2 style="margin:0 0 12px;font-size:18px">Pengaturan tampilan</h2><label class="m">Ukuran kartu</label><div class="seg" id="szs" style="margin-top:6px"><button data-z="1">Kecil</button><button data-z="2">Sedang</button><button data-z="3">Besar</button></div><p class="m" id="szh"></p><label class="m" style="display:block;margin-top:10px">Lebar: <b id="cwv"></b> kotak</label><input type="range" id="cwr" min="1" max="6"><label class="m" style="display:block">Tinggi: <b id="rhv"></b> kotak</label><input type="range" id="rhr" min="1" max="10"><label class="m" style="display:block;margin-top:8px">Bentuk</label><div class="seg" id="shs" style="margin-top:6px"><button data-s="r">Persegi</button><button data-s="c">Bulat</button></div><p class="m">Di mode Edit, tarik sudut hijau kartu mana pun untuk mengubah ukuran semua kartu sekaligus.</p><div class="row"><button class="b" id="sndb"></button></div><div class="row"><button class="b" id="vlt"></button><button class="b" id="vlp" style="display:none">Ganti PIN</button></div><label class="m" style="display:block;margin-top:10px">Berangkas tetap terbuka selama</label><div class="seg" id="vds" style="margin-top:6px"><button data-v="5">5 menit</button><button data-v="60">1 jam</button><button data-v="1440">1 hari</button><button data-v="10080">7 hari</button></div><div class="m" id="vdn" style="margin-top:6px"></div><label class="m" style="display:block;margin-top:10px">Pengingat backup</label><div class="seg" id="bks" style="margin-top:6px"><button data-b="0">Mati</button><button data-b="3">3 hari</button><button data-b="7">7 hari</button><button data-b="14">14 hari</button></div><div class="row"><button class="b" id="gbulk">Tebak genre & tag (AI)</button></div><div class="row"><button class="b" id="alk">Tautkan judul kembar</button></div><div class="row"><button class="b" id="dkb">Deteksi judul ganda</button><button class="b" id="ikb">Kotak impor</button><button class="b" id="tgk">Kelola tag</button></div><label class="m" style="display:block;margin-top:10px">AI Otomatis (Gemini &amp; Groq · otomatis pindah kalau limit)</label><input id="aik" class="in" type="password" placeholder="Gemini API Key (AIza…) · utama" autocomplete="off" style="margin-top:4px"><input id="aik2" class="in" type="password" placeholder="Groq API Key (gsk_…) · cadangan / alternatif" autocomplete="off" style="margin-top:6px"><div class="row"><button class="b p" id="aisv">Simpan &amp; Tes AI</button><button class="b" id="aicl">Hapus</button></div><p class="m" id="aist" style="margin-top:4px"></p><div class="row"><button class="b p" id="stx">Tutup</button></div></div></div>
 <div class="md" id="pk"><div class="sh"><h2 id="pkt" style="margin:0 0 10px;font-size:18px"></h2><input id="pq" class="in" placeholder="Cari judul…" autocomplete="off"><div id="pl" style="margin-top:8px"></div><div class="row"><button class="b" id="pkc">Kosongkan</button><button class="b" id="pkx">Tutup</button></div></div></div>
 <div class="md" id="ce"><div class="sh"><h3 style="margin:0 0 10px;font-size:18px">Atur posisi cover</h3><div class="cev" id="cev"><img id="cei" alt=""></div><label class="m" style="display:block;margin-top:10px">Zoom</label><input type="range" id="cez" min="100" max="300" value="100"><p class="m">Geser gambar untuk memilih bagian yang tampil di kartu kecil. Kartu besar (lebar 5–6) selalu menampilkan gambar penuh.</p><div class="row"><button class="b" id="cer">Reset</button><button class="b p" id="cok">Simpan</button></div></div></div>
 <div class="md" id="md"><div class="sh">
@@ -1096,18 +1096,37 @@ const MAPN={H:'Harem keren',R:'Rada gimana'};
 function back18(x){if(x.c!=='K'||!x.n)return;const t=x.n.split(' · ');if(!t.includes('18+'))return;x.c='X';x.n=t.filter(z=>z!=='18+').join(' · ')}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2400)}
 const WHY={'The Shepherd Wizard':'Baru Ch 22 tapi sudah langsung dapat nilai penuh. Awalnya terasa segar dan bikin susah berhenti baca.','What a Bountiful Harvest, Demon Lord':'Bintang 5 dan sudah sampai Ch 80 tanpa kendor. Ceritanya enak diikuti terus dan tidak bikin bosan.','New Family Is So Nice to Me':'Bertahan di nilai penuh sampai Ch 123. Itu tanda ceritanya konsisten dari awal sampai sekarang.','Madam':'Kamu sendiri menandainya menarik, dan nilainya tetap penuh sampai Ch 117.','Tales of Herding Gods':'Sampai Eps 92 makin seru, apalagi sekarang perang sudah pecah. Wajar kalau dapat nilai penuh.','Ni Yi Yong Heng S4':'Baru 3 episode tapi langsung dapat nilai penuh, terutama karena kemunculan Xiaochun.','Reborn in the Water Margin World as the Strongest Wu Dalang':'Baru Ch 19 tapi nilainya sudah penuh. Rekomendasi dari TikTok ini terbukti kena.'};
-const AI_M=['gemini-3.5-flash-lite','gemini-3.8-flash'];
-const aiKey=()=>{try{return(localStorage.getItem('komik-ai')||'').trim()}catch(e){return''}};
+const AI_M=['gemini-3.5-flash-lite','gemini-3.8-flash'],GQ_M=['llama-3.3-70b-versatile','llama-3.1-8b-instant'],GQ_V=['qwen/qwen3.8-27b'];
+const aiKeyG=()=>{try{return(localStorage.getItem('komik-ai')||'').trim()}catch(e){return''}},
+aiKeyQ=()=>{try{return(localStorage.getItem('komik-ai2')||'').trim()}catch(e){return''}},
+aiKey=()=>aiKeyG()||aiKeyQ(),aiCd={g:0,q:0};
 const aiMsg=s=>{const e=$('aist');if(e)e.textContent=s};
-async function aiCall(q,js=true,imgs=[]){const k=aiKey();if(!k)throw new Error('Isi Gemini API Key dulu di Pengaturan (⚙)');
- let last;for(const m of AI_M){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':k},body:JSON.stringify({contents:[{parts:[{text:q},...imgs.map(d=>({inlineData:{mimeType:'image/jpeg',data:d}}))]}],...(js?{generationConfig:{responseMimeType:'application/json'}}:{})})});
+async function gemCall(q,js=true,imgs=[],k=aiKeyG()){let last;
+ for(const m of AI_M){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':k},body:JSON.stringify({contents:[{parts:[{text:q},...imgs.map(d=>({inlineData:{mimeType:'image/jpeg',data:d}}))]}],...(js?{generationConfig:{responseMimeType:'application/json'}}:{})})});
   const j=await r.json().catch(()=>({}));
-  if(r.ok){const t=(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts||[]).map(p=>p.text||'').join('').trim();if(t)return t;throw new Error('Jawaban AI kosong')}
-  if(r.status===404||r.status===503){last=new Error(j.error&&j.error.message||'Server AI sibuk ('+r.status+')');continue}
-  if(r.status===429){const e=new Error('Batas gratis AI tercapai, tunggu 1 menit lalu coba lagi');e.rate=true;throw e}
+  if(r.ok){const t=(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts||[]).map(p=>p.text||'').join('').trim();if(t)return t;throw new Error('Jawaban Gemini kosong')}
+  if(r.status===404||r.status===503){last=new Error(j.error&&j.error.message||'Server Gemini sibuk ('+r.status+')');continue}
+  if(r.status===429){aiCd.g=Date.now()+60000;const e=new Error('Batas gratis Gemini tercapai');e.rate=true;throw e}
   if(r.status===400||r.status===401||r.status===403)throw new Error('API Key Gemini tidak valid / ditolak');
-  throw new Error(j.error&&j.error.message||'AI gagal ('+r.status+')')}
- throw last||new Error('Model AI tidak tersedia')}
+  throw new Error(j.error&&j.error.message||'Gemini gagal ('+r.status+')')}
+ throw last||new Error('Model Gemini tidak tersedia')}
+async function groqCall(q,js=true,imgs=[],k=aiKeyQ()){const ms=imgs.length?GQ_V:GQ_M,
+ ct=imgs.length?[{type:'text',text:q},...imgs.map(d=>({type:'image_url',image_url:{url:'data:image/jpeg;base64,'+d}}))]:q;
+ let last;for(const m of ms){const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+k},body:JSON.stringify({model:m,messages:[{role:'user',content:ct}],...(js?{response_format:{type:'json_object'}}:{})})});
+  const j=await r.json().catch(()=>({}));
+  if(r.ok){const t=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content||'').trim();if(t)return t;throw new Error('Jawaban Groq kosong')}
+  if(r.status===404||r.status===503){last=new Error(j.error&&j.error.message||'Server Groq sibuk ('+r.status+')');continue}
+  if(r.status===429){aiCd.q=Date.now()+60000;const e=new Error('Batas gratis Groq tercapai');e.rate=true;throw e}
+  if(r.status===401||r.status===403)throw new Error('API Key Groq tidak valid / ditolak');
+  throw new Error(j.error&&j.error.message||'Groq gagal ('+r.status+')')}
+ throw last||new Error('Model Groq tidak tersedia')}
+async function aiCall(q,js=true,imgs=[]){const kg=aiKeyG(),kq=aiKeyQ(),now=Date.now(),ps=[];
+ if(kg)ps.push(['g','Gemini',()=>gemCall(q,js,imgs,kg)]);
+ if(kq)ps.push(['q','Groq',()=>groqCall(q,js,imgs,kq)]);
+ if(!ps.length)throw new Error('Isi Gemini atau Groq API Key dulu di Pengaturan (⚙)');
+ ps.sort((a,b)=>(aiCd[a[0]]>now)-(aiCd[b[0]]>now));
+ let last;for(let i=0;i<ps.length;i++){try{const res=await ps[i][2]();if(i>0)aiMsg('Beralih otomatis ke '+ps[i][1]+' ✓');return res}catch(e){last=e;if(i<ps.length-1)continue}}
+ throw last||new Error('Semua AI gagal')}
 async function aiAsk(q){
  if(aiKey()){const t=await aiCall(q,true),m=t.match(/\{[\s\S]*\}/);if(!m)throw new Error('Format jawaban AI tidak terbaca');return JSON.parse(m[0])}
  const sm=window.claude&&await claude.use('sample');if(sm)return sm.json(q);
@@ -1173,11 +1192,12 @@ $('sn_ai').onclick=async()=>{const b=$('sn_ai'),cur=eid,t=$('f_t').value.trim();
  finally{b.disabled=false;b.textContent='Isi nama season, movie & OVA (AI)'}};
 let rvPrev=null;
 
-async function aiGround(q){const k=aiKey();if(!k)throw new Error('Isi Gemini API Key dulu di Pengaturan (⚙)');let last;
- for(const m of AI_M){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':k},body:JSON.stringify({contents:[{parts:[{text:q}]}],tools:[{google_search:{}}]})}),j=await r.json().catch(()=>({}));
+async function aiGround(q){const k=aiKeyG();if(!k){if(aiKeyQ())throw new Error('Cek web butuh key Gemini');throw new Error('Isi Gemini atau Groq API Key dulu di Pengaturan (⚙)')}
+ if(aiCd.g>Date.now()&&aiKeyQ())throw new Error('Gemini sedang jeda, pakai cadangan');
+ let last;for(const m of AI_M){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':k},body:JSON.stringify({contents:[{parts:[{text:q}]}],tools:[{google_search:{}}]})}),j=await r.json().catch(()=>({}));
   if(r.ok){const t=((j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[]).map(p=>p.text||'').join(''),m2=t.match(/\{[\s\S]*\}/);if(!m2)throw new Error('Jawaban AI tidak terbaca');return JSON.parse(m2[0])}
   if(r.status===404||r.status===503){last=new Error('Server AI sibuk ('+r.status+')');continue}
-  if(r.status===429){const e=new Error('Batas gratis AI tercapai, tunggu 1 menit');e.rate=true;throw e}
+  if(r.status===429){aiCd.g=Date.now()+60000;if(aiKeyQ())throw new Error('Gemini limit, pakai cadangan');const e=new Error('Batas gratis AI tercapai, tunggu 1 menit');e.rate=true;throw e}
   throw new Error('Pencarian Google ditolak model ini ('+r.status+')')}
  throw last||new Error('Model AI tidak tersedia')}
 /* hanya mengembalikan angka terbitan + sumber. Tanpa sumber = ditolak. TIDAK PERNAH menyentuh ch. */
@@ -1439,7 +1459,16 @@ $('sl').onclick=e=>{if(e.target.id==='sall'){spApply($('sq').value.trim());retur
 $('sl').addEventListener('touchmove',()=>{if(document.activeElement===$('sq'))$('sq').blur()},{passive:true});
 applyUI();
 {const c=ghCfg();if($('gho')){$('gho').value=c.o||'erwinardilan-art';$('ghr').value=c.r||'komikku-data';$('ght').value=c.t||'';$('ghb').onclick=()=>{const o=$('gho').value.trim(),r=$('ghr').value.trim(),t=$('ght').value.trim();if(!o||!r||!t){toast('Isi username, nama repo, dan token GitHub dulu');return}try{localStorage.setItem('komik-gh',JSON.stringify({o,r,t}))}catch(e){}ghSha=null;cloudInit(true)};$('ghx').onclick=()=>{try{localStorage.removeItem('komik-gh')}catch(e){};ghSha=null;$('ght').value='';ghMsg('Koneksi GitHub diputus.');toast('Koneksi GitHub diputus')}}}
-{if($('aik')){$('aik').value=aiKey();aiMsg(aiKey()?'Key AI tersimpan (Gemini aktif)':'Belum ada key. Ambil gratis di aistudio.google.com/apikey');$('aisv').onclick=async()=>{const k=$('aik').value.trim();if(!k){toast('Tempel Gemini API Key dulu');return}try{localStorage.setItem('komik-ai',k)}catch(e){}aiMsg('Mengetes koneksi Gemini…');$('aisv').disabled=true;try{await aiCall('Balas kata OK saja.',false);aiMsg('AI aktif · Gemini siap dipakai ✓');toast('Gemini AI aktif!')}catch(e){aiMsg('Gagal: '+(e.message||e));toast(e.message||'Tes AI gagal')}finally{$('aisv').disabled=false}};$('aicl').onclick=()=>{try{localStorage.removeItem('komik-ai')}catch(e){};$('aik').value='';aiMsg('Key AI dihapus.');toast('Key AI dihapus')}}}
+{if($('aik')){$('aik').value=aiKeyG();if($('aik2'))$('aik2').value=aiKeyQ();
+ const aiStat=()=>{const a=[];if(aiKeyG())a.push('Gemini');if(aiKeyQ())a.push('Groq');aiMsg(a.length?'Key tersimpan: '+a.join(' + ')+(a.length>1?' (otomatis pindah kalau limit)':''):'Belum ada key. Bisa isi Gemini (aistudio.google.com/apikey) dan/atau Groq (console.groq.com/keys)')};aiStat();
+ $('aisv').onclick=async()=>{const kg=$('aik').value.trim(),kq=$('aik2')?$('aik2').value.trim():'';if(!kg&&!kq){toast('Tempel minimal satu API Key (Gemini atau Groq)');return}
+  try{kg?localStorage.setItem('komik-ai',kg):localStorage.removeItem('komik-ai');kq?localStorage.setItem('komik-ai2',kq):localStorage.removeItem('komik-ai2')}catch(e){}
+  aiCd.g=aiCd.q=0;aiMsg('Mengetes koneksi AI…');$('aisv').disabled=true;const ok=[],err=[];
+  try{if(kg){try{await gemCall('Balas kata OK saja.',false,[],kg);ok.push('Gemini ✓')}catch(e){err.push('Gemini: '+(e.message||e))}}
+   if(kq){try{await groqCall('Balas kata OK saja.',false,[],kq);ok.push('Groq ✓')}catch(e){err.push('Groq: '+(e.message||e))}}
+   const m=[ok.length?'Aktif: '+ok.join(' · '):'',err.length?'Gagal: '+err.join(' | '):''].filter(Boolean).join(' · ');
+   aiMsg(m);toast(ok.length?ok.join(' & ')+' siap dipakai!':err[0]||'Tes AI gagal')}finally{$('aisv').disabled=false}};
+ $('aicl').onclick=()=>{try{localStorage.removeItem('komik-ai');localStorage.removeItem('komik-ai2')}catch(e){};$('aik').value='';if($('aik2'))$('aik2').value='';aiCd.g=aiCd.q=0;aiMsg('Semua key AI dihapus.');toast('Key AI dihapus')}}}
 load();render();cloudInit();bkChk();if(innerWidth>=800)$('nd').open=true;
 
 /* brankas 18+ */
@@ -1578,7 +1607,7 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.dock'))c()},{
 (()=>{let cur,pend=0;const chk=async()=>{try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(cur==null){cur=j.version;return}
  if(j.version!==cur){if(document.querySelector('.md.on'))return;if(!pend){pend=1;toast('Versi baru '+j.version+', memuat ulang…');setTimeout(()=>location.reload(),1500)}}}catch(e){}};
 chk();setInterval(chk,6e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();
-$('upb').onclick=async()=>{if(cloud){try{const r=await api('/api/update',{method:'POST'}),j=await r.json();toast(j.msg||'Selesai')}catch(e){toast('Update gagal')}return}try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}),j=await r.json();toast('Versi web sekarang: v'+(j.version||'2.11.0')+' · memuat ulang…');setTimeout(()=>location.reload(),900)}catch(e){toast('Gagal cek versi')}};
+$('upb').onclick=async()=>{if(cloud){try{const r=await api('/api/update',{method:'POST'}),j=await r.json();toast(j.msg||'Selesai')}catch(e){toast('Update gagal')}return}try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}),j=await r.json();toast('Versi web sekarang: v'+(j.version||'2.11.1')+' · memuat ulang…');setTimeout(()=>location.reload(),900)}catch(e){toast('Gagal cek versi')}};
 /* ===== v2.1: editor cover ===== */
 let ceC=null,ceP={x:50,y:50,z:1};
 const ceA=()=>{const i=$('cei');i.style.objectPosition=ceP.x+'% '+ceP.y+'%';i.style.transform='scale('+ceP.z+')'};
